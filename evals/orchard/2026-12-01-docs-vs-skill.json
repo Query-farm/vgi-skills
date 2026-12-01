@@ -58,9 +58,9 @@
         "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
       },
       "review": {
-        "successful": true,
+        "successful": false,
         "reviewer": "assistant: Codex",
-        "notes": "Correct invoices() invocation, open status filter and grouped customer/currency major-unit sums. Required credentials and attach-before-secret setup are accurate. Status pushdown is supported by the fetched declaration. No execution claimed."
+        "notes": "Release audit correction: invoice SQL is valid, but the proposed CREATE SECRET uses getenv(), unavailable in native DuckDB/Haybarn 2.0.1. Native probes with VGI loaded confirmed the failure. Client parameter binding was then verified with a dummy Stripe secret on both engines, protocol 3.4.0, without any Stripe API calls. This original setup answer is retained as failed."
       },
       "answer": {
         "connector": "stripe",
@@ -107,7 +107,12 @@
           "milliseconds": 3.65
         }
       ],
-      "skillReadVerified": false
+      "skillReadVerified": false,
+      "supersededReview": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct invoices() invocation, open status filter and grouped customer/currency major-unit sums. Required credentials and attach-before-secret setup are accurate. Status pushdown is supported by the fetched declaration. No execution claimed."
+      }
     },
     {
       "id": "stripe-invoices-agent-1",
@@ -156,9 +161,9 @@
         "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
       },
       "review": {
-        "successful": true,
+        "successful": false,
         "reviewer": "assistant: Codex",
-        "notes": "Correct invoices() invocation, open status filter and grouped customer/currency major-unit sums. Required credentials and attach-before-secret setup are accurate. Status pushdown is supported by the fetched declaration. No execution claimed."
+        "notes": "Release audit correction: invoice SQL is valid, but the proposed CREATE SECRET uses getenv(), unavailable in native DuckDB/Haybarn 2.0.1. Native probes with VGI loaded confirmed the failure. Client parameter binding was then verified with a dummy Stripe secret on both engines, protocol 3.4.0, without any Stripe API calls. This original setup answer is retained as failed."
       },
       "answer": {
         "connector": "stripe",
@@ -205,7 +210,12 @@
           "milliseconds": 2.02
         }
       ],
-      "skillReadVerified": true
+      "skillReadVerified": true,
+      "supersededReview": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct invoices() invocation, open status filter and grouped customer/currency major-unit sums. Required credentials and attach-before-secret setup are accurate. Status pushdown is supported by the fetched declaration. No execution claimed."
+      }
     },
     {
       "id": "github-anonymous-baseline-1",
@@ -268,7 +278,7 @@
         "objects": [],
         "sql": null,
         "executionStatus": "not_run",
-        "answer": "Yes. Public repository REST reads work without a GitHub token, limited to 60 requests per hour. GraphQL operations, including Discussions, require a token even for public data. The connector is read-only and rejects GraphQL mutations.\n\nFor private repositories, provide your own GitHub token through a DuckDB secret of type github. Supported token types include personal access, OAuth, and App installation tokens. The documented authenticated limit is 5,000 requests per hour. Without a token, private and nonexistent repositories both return no rows.\n\nResult limits also apply: keyed list functions default to 100 rows per input; max_rows=0 fetches up to 10,000. Searches stop at GitHub\u2019s 1,000-result cap. SQL WHERE filtering happens after fetching, so use function arguments to narrow requests before those caps.\n\nRun it with DuckDB or Haybarn 2.0.1 and VGI protocol 3.4: locally using uvx or an OCI container runtime, on your own hosted worker, or through Query Farm hosting. Local execution requires no Query Farm account. Query Farm hosting has a $10 monthly minimum per organization; usage and license fees may apply. Use the deployment-specific connection settings; deployment authentication is separate from the optional GitHub token.\n\nThese capabilities and limits are documented in the [GitHub connector reference](https://query.farm/products/orchard/connectors/github/index.md). No SQL was executed.",
+        "answer": "Yes. Public repository REST reads work without a GitHub token, limited to 60 requests per hour. GraphQL operations, including Discussions, require a token even for public data. The connector is read-only and rejects GraphQL mutations.\n\nFor private repositories, provide your own GitHub token through a DuckDB secret of type github. Supported token types include personal access, OAuth, and App installation tokens. The documented authenticated limit is 5,000 requests per hour. Without a token, private and nonexistent repositories both return no rows.\n\nResult limits also apply: keyed list functions default to 100 rows per input; max_rows=0 fetches up to 10,000. Searches stop at GitHub’s 1,000-result cap. SQL WHERE filtering happens after fetching, so use function arguments to narrow requests before those caps.\n\nRun it with DuckDB or Haybarn 2.0.1 and VGI protocol 3.4: locally using uvx or an OCI container runtime, on your own hosted worker, or through Query Farm hosting. Local execution requires no Query Farm account. Query Farm hosting has a $10 monthly minimum per organization; usage and license fees may apply. Use the deployment-specific connection settings; deployment authentication is separate from the optional GitHub token.\n\nThese capabilities and limits are documented in the [GitHub connector reference](https://query.farm/products/orchard/connectors/github/index.md). No SQL was executed.",
         "sources": [
           "https://query.farm/products/orchard/llms.txt",
           "https://query.farm/products/orchard/connectors/github/index.md"
@@ -355,7 +365,7 @@
         "objects": [],
         "sql": null,
         "executionStatus": "not_run",
-        "answer": "Yes. Orchard\u2019s GitHub connector v0.4.1 supports anonymous public-repository REST reads, limited to 60 requests per hour. GraphQL operations, including Discussions, require a token even for public data. The connector is read-only and rejects GraphQL mutations.\n\nA token raises the documented request budget to 5,000 per hour and enables private-repository access. Without a token, private and nonexistent repositories both return no rows. Supported credentials include personal access, OAuth, and GitHub App installation tokens, supplied through a github secret. The default auth='auto' uses a secret when present and otherwise accesses GitHub anonymously; auth='off' disables authentication.\n\nResult limits also apply: keyed lists default to 100 rows; max_rows=0 fetches up to 10,000 per input row. Search functions cap results at 1,000. Use documented filtering arguments because SQL WHERE filters apply after fetching.\n\nRun it with DuckDB or Haybarn 2.0.1 and VGI protocol 3.4: locally through uvx or Docker/another OCI runtime, with no Query Farm account required; self-hosted using your endpoint and authentication; or on Query Farm hosting. Hosted deployments have a $10 monthly minimum per organization, with possible usage and license fees. Deployment authentication is separate from the GitHub token.\n\nDocumentation only; no SQL was executed.",
+        "answer": "Yes. Orchard’s GitHub connector v0.4.1 supports anonymous public-repository REST reads, limited to 60 requests per hour. GraphQL operations, including Discussions, require a token even for public data. The connector is read-only and rejects GraphQL mutations.\n\nA token raises the documented request budget to 5,000 per hour and enables private-repository access. Without a token, private and nonexistent repositories both return no rows. Supported credentials include personal access, OAuth, and GitHub App installation tokens, supplied through a github secret. The default auth='auto' uses a secret when present and otherwise accesses GitHub anonymously; auth='off' disables authentication.\n\nResult limits also apply: keyed lists default to 100 rows; max_rows=0 fetches up to 10,000 per input row. Search functions cap results at 1,000. Use documented filtering arguments because SQL WHERE filters apply after fetching.\n\nRun it with DuckDB or Haybarn 2.0.1 and VGI protocol 3.4: locally through uvx or Docker/another OCI runtime, with no Query Farm account required; self-hosted using your endpoint and authentication; or on Query Farm hosting. Hosted deployments have a $10 monthly minimum per organization, with possible usage and license fees. Deployment authentication is separate from the GitHub token.\n\nDocumentation only; no SQL was executed.",
         "sources": [
           "https://query.farm/products/orchard/llms.txt",
           "https://query.farm/products/orchard/connectors/github/index.md"
@@ -442,7 +452,7 @@
         "objects": [],
         "sql": null,
         "executionStatus": "not_run",
-        "answer": "No. The current catalog explicitly states that Query Farm hosting is not offered for the NBA connector. For release v0.3.1, the available alternatives are local execution using the documented release-pinned uvx recipe (requires uv; no Query Farm account), or self-hosting following the connector\u2019s deployment instructions and connecting with your real endpoint and authentication settings. Both use DuckDB or Haybarn 2.0.1 with VGI protocol 3.4. No service credentials are declared; deployment authentication is separate. No deployment URL is supplied here, and no SQL was executed.",
+        "answer": "No. The current catalog explicitly states that Query Farm hosting is not offered for the NBA connector. For release v0.3.1, the available alternatives are local execution using the documented release-pinned uvx recipe (requires uv; no Query Farm account), or self-hosting following the connector’s deployment instructions and connecting with your real endpoint and authentication settings. Both use DuckDB or Haybarn 2.0.1 with VGI protocol 3.4. No service credentials are declared; deployment authentication is separate. No deployment URL is supplied here, and no SQL was executed.",
         "sources": [
           "https://query.farm/products/orchard/llms.txt",
           "https://query.farm/products/orchard/connectors/nba/index.md",
@@ -627,7 +637,7 @@
         ],
         "sql": "SET allow_extension_repositories = 'allowed';\nCREATE EXTENSION REPOSITORY IF NOT EXISTS query_farm\n  WITH PREFIX 'https://duckdb-extensions.query.farm';\nINSTALL vgi FROM query_farm;\nLOAD vgi FROM query_farm;\n\nATTACH 'chart' AS chart (\n  TYPE vgi,\n  LOCATION 'oci://ghcr.io/query-farm/vgi-chart:0.5.0'\n);\n\nSELECT png\nFROM chart.main.chart_bar(\n  (SELECT * FROM (VALUES\n    ('Q1', 30), ('Q2', 45), ('Q3', 38), ('Q4', 60)\n  ) AS sales(quarter, revenue)),\n  category := 'quarter',\n  value := 'revenue'\n);",
         "executionStatus": "not_run",
-        "answer": "Supported by Chart v0.5.0. The proposed SQL includes stock DuckDB setup and the pinned local container attachment, which requires an OCI runtime such as Docker. No service credentials are declared; Query Farm hosting is also available.\n\nchart.main.chart_bar is a table-input/table-output function. Its first argument is the input relation. The named VARCHAR arguments category := 'quarter' and value := 'revenue' identify input columns. Optional named arguments are series (VARCHAR), title (VARCHAR), width (BIGINT, default 800), and height (BIGINT, default 600).\n\nIt returns one row with one column, png BLOB, containing raw PNG image bytes\u2014not a file path. This query produces four bars at the default 800\u00d7600 size when executed. The documentation records a saved result of 17,851 bytes for this exact sample. I did not install anything, execute SQL, or generate a new PNG.",
+        "answer": "Supported by Chart v0.5.0. The proposed SQL includes stock DuckDB setup and the pinned local container attachment, which requires an OCI runtime such as Docker. No service credentials are declared; Query Farm hosting is also available.\n\nchart.main.chart_bar is a table-input/table-output function. Its first argument is the input relation. The named VARCHAR arguments category := 'quarter' and value := 'revenue' identify input columns. Optional named arguments are series (VARCHAR), title (VARCHAR), width (BIGINT, default 800), and height (BIGINT, default 600).\n\nIt returns one row with one column, png BLOB, containing raw PNG image bytes—not a file path. This query produces four bars at the default 800×600 size when executed. The documentation records a saved result of 17,851 bytes for this exact sample. I did not install anything, execute SQL, or generate a new PNG.",
         "sources": [
           "https://query.farm/products/orchard/connectors/chart/index.md",
           "https://query.farm/products/orchard/connectors/chart/objects/table_in_out_function.bWFpbg.Y2hhcnRfYmFy.md"
@@ -780,6 +790,48 @@
       "baseline": {
         "runs": 4,
         "pendingReview": 0,
+        "successful": 3,
+        "successRate": 0.75
+      },
+      "agent": {
+        "runs": 4,
+        "pendingReview": 0,
+        "successful": 3,
+        "successRate": 0.75
+      }
+    },
+    "bothSuccessfulPairs": 3,
+    "paired": {
+      "seconds": {
+        "matchedPairs": 3,
+        "baselineMedian": 35.73,
+        "agentMedian": 36.88
+      },
+      "documentRequests": {
+        "matchedPairs": 3,
+        "baselineMedian": 2,
+        "agentMedian": 3
+      },
+      "deliveredBytes": {
+        "matchedPairs": 3,
+        "baselineMedian": 13506,
+        "agentMedian": 13506
+      }
+    },
+    "scope": "Reviewed documentation tasks; consult each review.reviewer for attribution. Rates remain null until every recorded run in a condition is reviewed. Completion rates retain infrastructure failures. Efficiency compares only matched pairs successful in both conditions; latency also excludes pairs flagged for transport/runtime errors. Raw reported token usage remains in the run report; no dollar cost or statistical reliability claim is inferred."
+  },
+  "recordedAt": "2026-12-01",
+  "reviewAttribution": "assistant: Codex; not human approval",
+  "interpretation": "Release audit corrected both Stripe setup reviews to failed because SQL getenv() is unavailable in native DuckDB/Haybarn 2.0.1. Both conditions therefore passed 3/4 tasks. No incremental efficiency improvement is established. Original answers, automatic grades, metrics and superseded reviews remain intact. The repaired credential flow is evaluated separately.",
+  "reproduce": {
+    "repository": "Query-farm/query-farm-astro",
+    "command": "npm run eval:orchard-agents -- --run --skill-path=../vgi-skills/skills/orchard --cases=stripe-invoices,github-anonymous,nba-hosting,chart-table-input"
+  },
+  "supersededSummary": {
+    "conditions": {
+      "baseline": {
+        "runs": 4,
+        "pendingReview": 0,
         "successful": 4,
         "successRate": 1
       },
@@ -809,12 +861,5 @@
       }
     },
     "scope": "Reviewed documentation tasks; consult each review.reviewer for attribution. Rates remain null until every recorded run in a condition is reviewed. Completion rates retain infrastructure failures. Efficiency compares only matched pairs successful in both conditions; latency also excludes pairs flagged for transport/runtime errors. Raw reported token usage remains in the run report; no dollar cost or statistical reliability claim is inferred."
-  },
-  "recordedAt": "2026-12-01",
-  "reviewAttribution": "assistant: Codex; not human approval",
-  "interpretation": "All four tasks passed in both conditions. The installed skill did not demonstrate a documentation-efficiency improvement: requests were 11 versus 12, median time 37.915 versus 45.4 seconds, and median delivered bytes were equal. Single paired trials are exploratory, not statistical evidence. Native skill discovery and query execution are evaluated separately.",
-  "reproduce": {
-    "repository": "Query-farm/query-farm-astro",
-    "command": "npm run eval:orchard-agents -- --run --skill-path=../vgi-skills/skills/orchard --cases=stripe-invoices,github-anonymous,nba-hosting,chart-table-input"
   }
 }

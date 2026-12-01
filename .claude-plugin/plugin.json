@@ -1,6 +1,6 @@
 {
   "name": "vgi",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "description": "Use Orchard SQL connectors, or build, test, and package VGI workers.",
   "author": {

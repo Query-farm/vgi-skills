@@ -26,7 +26,7 @@ Use the release-pinned recipe from the connector reference. Respect a specified 
 
 Service credentials, deployment authentication, and input files are separate prerequisites. Read the service-level authentication mode and any per-operation exceptions. Required secret fields do not necessarily mean every operation needs a token. Use supplied environment variables or the project's secret store; keep secret values out of saved SQL, logs, and answers. Ask for missing prerequisites only when they affect the requested work.
 
-Install and load VGI with the published setup for the selected engine. Use `LOAD vgi FROM query_farm` when the extension is installed in that repository. Attach the connector before creating its declared secret types. Replace placeholders and omit unused optional secret parameters.
+Install and load VGI with the published setup for the selected engine. Use `LOAD vgi FROM query_farm` when the extension is installed in that repository. Attach the connector before creating its declared secret types. Replace placeholders and omit unused optional secret parameters. Native DuckDB and Haybarn 2.0.1 do not provide SQL `getenv()`. Read environment variables in the application and pass values through client parameter bindings when creating secrets; do not copy unsupported environment helpers from worker snippets.
 
 ## Write and verify the query
 
