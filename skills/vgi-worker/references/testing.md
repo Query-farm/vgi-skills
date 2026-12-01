@@ -47,14 +47,14 @@ Put every credential behind `env`, never in the manifest. Environment values are
 Run with a pinned released engine:
 
 ```sh
-uv run --with duckdb==2.0.0 python /path/to/skill/scripts/verify_worker.py --project . --timeout 120 --output verification.json
+uv run --with duckdb==2.0.1 python /path/to/skill/scripts/verify_worker.py --project . --timeout 120 --output verification.json
 ```
 
-The default engine is stock DuckDB 2.0.0 with VGI from `query_farm`. To preserve a Haybarn project, use `uv run --with haybarn==2.0.0rc11 python /path/to/skill/scripts/verify_worker.py --engine haybarn --project .`. See [engine.md](engine.md) for the complete installation SQL.
+The default engine is stock DuckDB 2.0.1 with VGI from `query_farm`. To preserve a Haybarn project, use `uv run --with haybarn==2.0.1rc3 python /path/to/skill/scripts/verify_worker.py --engine haybarn --project .`. See [engine.md](engine.md) for the complete installation SQL.
 
 The verifier emits JSON and returns a nonzero exit code on any failed assertion, malformed manifest, engine error, or timeout. Its SQL test covers the real extension, subprocess protocol, registration and binding. Add SDK/unit tests for business logic where SQL examples alone cannot cover it.
 
-For an existing SQLLogicTest suite, use `uvx haybarn-unittest==2.0.0rc11 test/sql/worker.test` from its prepared project directory. Preserve working test conventions.
+For an existing SQLLogicTest suite, use `uvx haybarn-unittest==2.0.1rc3 test/sql/worker.test` from its prepared project directory. Preserve working test conventions.
 
 For API workers, keep fixtures deterministic and separate optional live checks. Verify request parameters, pagination termination, missing fields, upstream errors, and credentials through environment variables or the SDK's secrets mechanisms. Never embed live credentials in test artifacts.
 

@@ -24,4 +24,4 @@ for relative in [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".cl
     json.loads((root / relative).read_text())
 if errors:
     raise SystemExit("\n".join(errors))
-print("Validated 3 portable skills, references, manifests, and shared files.")
+print(f"Validated {len(list((root / 'skills').iterdir()))} portable skills, references, manifests, and shared files.")

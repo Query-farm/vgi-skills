@@ -6,9 +6,9 @@ One portable skill format supports several agents. Each skill is independently i
 
 Keep the entrypoints short. They describe the outcome, preserve the developer's language choice, and route to one language reference. Release-specific SDK pitfalls belong in those references. Deterministic verification and packaging belong in scripts so each agent does not need to reinvent them.
 
-The first milestone is a real query returning the expected rows. Source compilation, unit tests, and transport tests are useful but cannot replace an engine integration test. The agent reports actual commands, versions, and failures. New projects ask for a language; existing projects retain their conventions.
+For Orchard, fetch the current connector contract rather than bundling release metadata. The first milestone is a real query returning the expected rows. Source compilation, unit tests, and transport tests are useful but cannot replace an engine integration test. The agent reports actual commands, versions, and failures. New projects ask for a language; existing projects retain their conventions.
 
-The packaged example is a worker, not a new native DuckDB extension binary. Stock DuckDB 2.0.0 and Haybarn 2.0.0rc11 are both supported by the verifier. Check the selected engine’s VGI build for the relevant version and platform. Stock DuckDB uses the signed query_farm repository; Haybarn uses community.
+The packaged example is a worker, not a new native DuckDB extension binary. Current guidance uses Stock DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI protocol 3.4. Existing recorded fixtures retain their historical dependency pins and results. Check the selected engine’s VGI build for the relevant version and platform. Stock DuckDB uses the signed query_farm repository; Haybarn uses community.
 
 ## Release checks
 

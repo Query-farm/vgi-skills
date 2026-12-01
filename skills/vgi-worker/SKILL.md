@@ -43,7 +43,7 @@ For a starter-based worker, run its required `make check`, including metadata an
 When no equivalent suite covers the requested engine and behavior, create a `vgi-worker.json` with the real launch arguments, catalog, and representative assertions, and run the bundled verifier from the project directory:
 
 ```sh
-uv run --with duckdb==2.0.0 python /absolute/path/to/vgi-worker/scripts/verify_worker.py --project .
+uv run --with duckdb==2.0.1 python /absolute/path/to/vgi-worker/scripts/verify_worker.py --project .
 ```
 
 Resolve `/absolute/path/to/vgi-worker` from this skill's location. Fix failures caused by your implementation and rerun affected checks. Keep a failing baseline separate from a regression you introduced. Report a dependency or engine failure precisely; never weaken the starter's checks or substitute an SDK-only check and call SQL verification passed.

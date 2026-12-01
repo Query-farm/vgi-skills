@@ -1,7 +1,16 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "query-farm",
-  "description": "Query Farm skills for building, testing, and packaging VGI workers.",
-  "owner": {"name": "Query Farm", "url": "https://query.farm"},
-  "plugins": [{"name": "vgi", "source": "./", "description": "Build, test, and package VGI workers in your chosen language."}]
+  "description": "Query Farm skills for Orchard connectors and VGI worker development.",
+  "owner": {
+    "name": "Query Farm",
+    "url": "https://query.farm"
+  },
+  "plugins": [
+    {
+      "name": "vgi",
+      "source": "./",
+      "description": "Use Orchard SQL connectors, or build, test, and package VGI workers."
+    }
+  ]
 }

@@ -18,7 +18,7 @@ Use [testing.md](references/testing.md) for the verification manifest and [engin
 5. Return commands, exact tested versions, assertion results and any remaining blocker. Do not report a mocked query as a real SQL success.
 
 ```sh
-uv run --with duckdb==2.0.0 python /absolute/path/to/vgi-test/scripts/verify_worker.py --project . --output verification.json
+uv run --with duckdb==2.0.1 python /absolute/path/to/vgi-test/scripts/verify_worker.py --project . --output verification.json
 ```
 
 Do not change an expected result merely to make a failing test pass. Avoid killing unrelated worker processes; use the current test's owned process or an SDK-supported shutdown command.

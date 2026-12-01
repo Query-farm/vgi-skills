@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchard"
+  short_description: "Find and query released Orchard SQL connectors"
+  default_prompt: "Use $orchard to find a connector for my task, set it up, and verify the result through SQL."

@@ -1,11 +1,12 @@
 # VGI skills
 
-Build, test, and package [VGI workers](https://query.farm/vgi/) with your coding agent. Choose **Python, TypeScript, Go, Rust, Java, or C#**. Get a real worker, repeatable SQL tests, and the exact `ATTACH` statement.
+Use released [Orchard connectors](https://query.farm/products/orchard/) from DuckDB or Haybarn with your coding agent. For a custom integration, build, test, and package [VGI workers](https://query.farm/vgi/) in **Python, TypeScript, Go, Rust, Java, or C#**.
 
-This repository is the portable source for three independently installable skills:
+This repository is the portable source for four independently installable skills:
 
 | Skill | Use it to |
 | --- | --- |
+| `orchard` | Find a released connector, choose deployment, configure credentials, and verify its SQL |
 | `vgi-worker` | Create or extend a worker, run it, verify SQL results, and repair implementation failures |
 | `vgi-test` | Diagnose and test an existing worker through a real SQL engine |
 | `vgi-package` | Prepare a local distribution artifact, integrity manifest, and runtime instructions |
@@ -19,12 +20,22 @@ New workers start from the matching [Query Farm starter kit](skills/vgi-worker/r
 Use the portable [skills CLI](https://github.com/vercel-labs/skills) from your project directory:
 
 ```sh
-npx skills add Query-farm/vgi-skills --skill vgi-worker
+npx skills add Query-farm/vgi-skills --skill orchard
 ```
 
-Select your coding agent when prompted, or pass `--agent codex`, `--agent claude-code`, `--agent cursor`, `--agent github-copilot`, or `--agent opencode`. Install all three skills by omitting `--skill`. Pin a release or commit using `Query-farm/vgi-skills@<ref>`.
+Select your coding agent when prompted, or pass `--agent codex`, `--agent claude-code`, `--agent cursor`, `--agent github-copilot`, or `--agent opencode`. To build a connector, select `--skill vgi-worker`. Install all four skills by omitting `--skill`. Pin a release or commit using `Query-farm/vgi-skills@<ref>`.
 
-During pre-release review, use `Query-farm/vgi-skills@feat/initial-agent-skills`. The draft repository is private until its owner approves publication; use authenticated GitHub access or install from a local checkout.
+### Query with Orchard
+
+Ask your agent to use the `orchard` skill, for example:
+
+```text
+Use the orchard skill to find a released connector for my data source,
+run it locally with DuckDB, and verify a small query. Ask for missing
+credentials or input files only when they are needed.
+```
+
+The skill reads current releases, exact signatures, credentials and hosting availability from Orchard's published Markdown and JSON resources. It supports local execution, self-hosting and Query Farm hosting where offered. The current Orchard runtime is **engine 2.0.1 with VGI protocol 3.4**; the live connector contract remains the source of truth. Installing the skill does not create an account or deployment.
 
 ### Manual installation
 
@@ -38,11 +49,11 @@ Copy a complete folder from `skills/` into your project's skill directory. Each 
 | GitHub Copilot | `.github/skills/` |
 | OpenCode | `.opencode/skills/` |
 
-Use `$vgi-worker` in Codex, `/vgi-worker` in Claude Code, or ask your agent to use the `vgi-worker` skill. Restart/reload the agent if it does not discover a new skill. Cloud agents need the skill and toolchain inside their execution environment; a personal desktop install does not automatically travel with them.
+Use `$orchard` in Codex, `/orchard` in Claude Code, or ask your agent to use the `orchard` skill. The worker-building skill is invoked as `vgi-worker`. Restart/reload the agent if it does not discover a new skill. Cloud agents need the skill and toolchain inside their execution environment; a personal desktop install does not automatically travel with them.
 
 ### Native plugins
 
-The same skills are packaged for Codex and Claude Code. After publication:
+The same skills are packaged for Codex and Claude Code:
 
 ```sh
 codex plugin marketplace add Query-farm/vgi-skills
@@ -56,7 +67,7 @@ In Claude Code:
 /plugin install vgi@query-farm
 ```
 
-Claude plugin skills are namespaced: `/vgi:vgi-worker`, `/vgi:vgi-test`, and `/vgi:vgi-package`. For a local pre-release check use `claude --plugin-dir /path/to/vgi-skills`.
+Claude plugin skills are namespaced: `/vgi:orchard`, `/vgi:vgi-worker`, `/vgi:vgi-test`, and `/vgi:vgi-package`. For a local pre-release check use `claude --plugin-dir /path/to/vgi-skills`.
 
 ## Start a worker
 
@@ -84,7 +95,7 @@ uv run --with duckdb==2.0.0 python \
 
 The helper uses Python as a test driver; your worker can use any supported language. See [the manifest contract](skills/vgi-worker/references/testing.md). A compile/import check does not replace SQL verification.
 
-Stock DuckDB 2.0.0 is the default tested engine, using `INSTALL vgi FROM query_farm` and `LOAD vgi FROM query_farm`. See [engine setup](skills/vgi-worker/references/engine.md) for repository registration. Haybarn remains supported with `--engine haybarn` and `haybarn==2.0.0rc11`. Never silently replace an existing project’s engine.
+The command above reproduces the older worker fixture's recorded compatibility checks. Current skill guidance uses DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI protocol 3.4; see [engine setup](skills/vgi-worker/references/engine.md). Preserve historical fixture locks and results when reproducing them, and use the current starter kits for new workers. Orchard uses its live connector runtime contract. Never silently replace an existing project's engine.
 
 ## Examples and compatibility
 
