@@ -59,7 +59,7 @@ def main():
     subprocess.run(["git", "init", "-q", str(project)], check=True)
     skill, task = CASES[args.case]
     if args.engine == "duckdb":
-        task = task.replace("Haybarn", "stock DuckDB 2.0.0 with VGI from query_farm")
+        task = task.replace("Haybarn", "stock DuckDB 2.0.1 with VGI from query_farm")
     if args.case.endswith('build') or args.case == 'shipping-report':
         task += '\nThe verification manifest format is {"schema_version":1,"catalog":"demo","worker":["executable","argument"],"checks":[{"name":"description","sql":"SELECT ...","rows":[["expected value"]]}]}. Use the real launch argv and appropriate expected rows. This format is an evaluation output contract, independent of the skill.'
         if args.case == 'shipping-report':
@@ -128,7 +128,7 @@ def main():
                 spec["checks"] = json.loads((ROOT / "examples/python-double/vgi-worker.json").read_text())["checks"]
             (run / "agent-manifest.json").write_text((project / "vgi-worker.json").read_text())
             (project / "vgi-worker.json").write_text(json.dumps(spec, indent=2))
-            engine_package = "duckdb==2.0.0" if args.engine == "duckdb" else "haybarn==2.0.0rc11"
+            engine_package = "duckdb==2.0.1" if args.engine == "duckdb" else "haybarn==2.0.1rc3"
             verify = ["uv", "run", "--with", engine_package, "python", str(ROOT / "skills/vgi-worker/scripts/verify_worker.py"), "--engine", args.engine, "--project", str(project)]
             vcode, vout, verr, vseconds = execute(verify, project, 180)
             (run / "verification.json").write_text(vout)

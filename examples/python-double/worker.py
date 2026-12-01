@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.13"
-# dependencies = ["vgi-python==0.49.0"]
+# requires-python = ">=3.14"
+# dependencies = ["vgi-python==0.55.2"]
 # ///
 """Small verification fixture; use the skill to build your own capability."""
 from typing import Annotated

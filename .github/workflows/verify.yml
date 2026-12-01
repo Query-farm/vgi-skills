@@ -9,21 +9,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: uv python install 3.13
+      - run: uv python install 3.14
       - run: python3 scripts/validate.py
-      - run: uv run --python 3.13 --with duckdb==2.0.0 python -m unittest discover -s tests -v
-      - run: uv run --python 3.13 --with duckdb==2.0.0 python skills/vgi-worker/scripts/verify_worker.py --project examples/python-double
+      - run: uv run --python 3.14 --with duckdb==2.0.1 python -m unittest discover -s tests -v
+      - run: uv run --python 3.14 --with duckdb==2.0.1 python skills/vgi-worker/scripts/verify_worker.py --project examples/python-double
       - run: npm ci
         working-directory: examples/typescript-double
-      - run: uv run --python 3.13 --with duckdb==2.0.0 python skills/vgi-worker/scripts/verify_worker.py --project examples/typescript-double
+      - run: uv run --python 3.14 --with duckdb==2.0.1 python skills/vgi-worker/scripts/verify_worker.py --project examples/typescript-double
       - run: npm ci && npm test && npm run typecheck && npm run test:sql
         working-directory: examples/agent-typescript-slugify
       - run: npm ci && npm test && npm run typecheck && npm run verify:sql
         working-directory: examples/agent-duckdb-typescript-slugify
-      - run: uv run --python 3.13 --with haybarn==2.0.0rc11 python skills/vgi-worker/scripts/verify_worker.py --engine haybarn --project examples/python-double
-      - run: uv run --python 3.13 --with haybarn==2.0.0rc11 python skills/vgi-worker/scripts/verify_worker.py --engine haybarn --project examples/typescript-double
+      - run: uv run --python 3.14 --with haybarn==2.0.1rc3 python skills/vgi-worker/scripts/verify_worker.py --engine haybarn --project examples/python-double
+      - run: uv run --python 3.14 --with haybarn==2.0.1rc3 python skills/vgi-worker/scripts/verify_worker.py --engine haybarn --project examples/typescript-double
       - run: npm ci && npm test && npm run typecheck && npm run verify:sql
         working-directory: examples/shipping-margin
-      - run: uv sync --frozen --python 3.13 && uv run --frozen python -m unittest discover -s tests -v && uv run --frozen python verify.py
+      - run: uv sync --frozen --python 3.14 && uv run --frozen python -m unittest discover -s tests -v && uv run --frozen python verify.py
         working-directory: examples/agent-github-releases
-      - run: uv run --python 3.13 examples/photo-catalog/demo.py
+      - run: uv run --python 3.14 examples/photo-catalog/demo.py

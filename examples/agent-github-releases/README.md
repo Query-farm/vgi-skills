@@ -23,7 +23,7 @@ through VGI. It reads the public GitHub releases API and returns:
 
 ## Setup and live demonstration
 
-From this project directory, with `uv` and Python 3.13 or newer:
+From this project directory, with `uv` and Python 3.14:
 
 ```sh
 uv sync --frozen
@@ -37,7 +37,7 @@ fails on API or engine errors; it never substitutes fixture data for live data.
 An existing result file is replaced only after a successful query, so check its
 `recorded_at` if a later run fails.
 
-Direct dependencies are pinned to `vgi-python==0.49.0`, `duckdb==2.0.0`, and
+Direct dependencies are pinned to `vgi-python==0.55.2`, `duckdb==2.0.1`, and
 `pyarrow==26.0.1`. `uv.lock` pins all transitive dependencies, including
 `vgi-rpc==0.53.1`. Python 3.14.4 was used for verification on macOS ARM64.
 
@@ -132,7 +132,7 @@ separate command and uses the public API.
   persistent API cache, per-inventory-row API call, upload, or deployment.
 
 Implementation references: the
-[v0.49.0 Python table-function example](https://github.com/Query-farm/vgi-python/blob/v0.49.0/examples/calc_worker.py),
+[v0.55.2 Python table-function example](https://github.com/Query-farm/vgi-python/blob/v0.55.2/examples/calc_worker.py),
 [GitHub releases API](https://docs.github.com/en/rest/releases/releases#list-releases),
 [GitHub pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api),
 and [DuckDB 2.0 extension repositories](https://duckdb.org/docs/2.0/extensions/extension_repositories).

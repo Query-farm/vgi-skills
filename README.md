@@ -88,14 +88,14 @@ Substitute any supported language. The [website quickstart](https://query.farm/v
 The shared verifier consumes a project-local `vgi-worker.json`, starts the worker through the actual VGI extension, and checks expected SQL results:
 
 ```sh
-uv run --with duckdb==2.0.0 python \
+uv run --with duckdb==2.0.1 python \
   skills/vgi-worker/scripts/verify_worker.py \
   --project examples/python-double --output verification.json
 ```
 
 The helper uses Python as a test driver; your worker can use any supported language. See [the manifest contract](skills/vgi-worker/references/testing.md). A compile/import check does not replace SQL verification.
 
-The command above reproduces the older worker fixture's recorded compatibility checks. Current skill guidance uses DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI protocol 3.4; see [engine setup](skills/vgi-worker/references/engine.md). Preserve historical fixture locks and results when reproducing them, and use the current starter kits for new workers. Orchard uses its live connector runtime contract. Never silently replace an existing project's engine.
+Current fixtures and guidance use DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI protocol 3.4; see [engine setup](skills/vgi-worker/references/engine.md). Python fixtures use Python 3.14 because SDK 0.55.2 fails SQL binding on Python 3.13; see [the compatibility note](skills/vgi-worker/references/python.md). Historical agent evaluation records keep their original versions and timings. Orchard uses its live connector runtime contract. Never silently replace an existing project's engine.
 
 ## Examples and compatibility
 
@@ -118,7 +118,7 @@ SDK compatibility checks and agent evaluations are different measurements. Do no
 ## Development
 
 ```sh
-uv run --with duckdb==2.0.0 python -m unittest discover -s tests -v
+uv run --with duckdb==2.0.1 python -m unittest discover -s tests -v
 python3 scripts/validate.py
 claude plugin validate . --strict
 ```

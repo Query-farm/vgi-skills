@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "engine": "duckdb",
-  "engine_version": "2.0.0",
+  "engine_version": "2.0.1",
   "worker": [
     ".venv/bin/python",
     "-m",
@@ -149,8 +149,10 @@
       ]
     }
   ],
-  "extension_version": "ae2db4231d",
+  "extension_version": "9773130dde",
   "extension_repository": "query_farm",
   "platform": "osx_arm64",
-  "elapsed_seconds": 1.067
+  "native_engine_version": "v2.0.1",
+  "protocol_version": "3.4.0",
+  "elapsed_seconds": 1.259
 }

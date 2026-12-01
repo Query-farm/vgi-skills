@@ -6,8 +6,8 @@ For new projects, start from the matching [published starter kit](starters.md). 
 
 | Language | Standalone SDK snapshot | Reference |
 | --- | --- | --- |
-| Python | vgi-python 0.49.0, Python 3.13+ | [Python](python.md) |
-| TypeScript | @query-farm/vgi 0.48.0, Node 22.15+ or Bun | [TypeScript](typescript.md) |
+| Python | vgi-python 0.55.2, Python 3.14 tested | [Python](python.md) |
+| TypeScript | @query-farm/vgi 0.52.4, Node 22.15+ or Bun | [TypeScript](typescript.md) |
 | Go | vgi-go v0.39.0, Go 1.26+ | [Go](go.md) |
 | Rust | vgi 0.49.2, Rust 1.97+ | [Rust](rust.md) |
 | Java | farm.query:vgi 0.46.0, Java 21+ | [Java](java.md) |

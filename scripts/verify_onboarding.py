@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["duckdb==2.0.0", "pillow==13.0.0", "piexif==1.1.3"]
+# dependencies = ["duckdb==2.0.1", "pillow==13.0.0", "piexif==1.1.3"]
 # ///
 """Independent assertions for the real onboarding conversations.
 

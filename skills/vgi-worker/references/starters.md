@@ -4,12 +4,14 @@ Choose the language with the developer before copying code. The official kits co
 
 | Language | Public template | Build tools in addition to git, make, and uv |
 | --- | --- | --- |
-| Python | [Query-farm/vgi-starter-python](https://github.com/Query-farm/vgi-starter-python) | Python 3.13+ |
+| Python | [Query-farm/vgi-starter-python](https://github.com/Query-farm/vgi-starter-python) | Python 3.14 for SDK 0.55.2; see compatibility note below |
 | TypeScript | [Query-farm/vgi-starter-typescript](https://github.com/Query-farm/vgi-starter-typescript) | Bun (the kit's package manager/runtime) |
 | Go | [Query-farm/vgi-starter-go](https://github.com/Query-farm/vgi-starter-go) | Go; preserve its `go.mod` replacements |
 | Rust | [Query-farm/vgi-starter-rust](https://github.com/Query-farm/vgi-starter-rust) | Rust/Cargo; follow its declared MSRV |
 | Java | [Query-farm/vgi-starter-java](https://github.com/Query-farm/vgi-starter-java) | JDK 25+ for the current kit; use its Gradle wrapper |
 | C# | [Query-farm/vgi-starter-csharp](https://github.com/Query-farm/vgi-starter-csharp) | .NET SDK required by the kit |
+
+For Python protocol 3.4 work with SDK 0.55.2, use an isolated Python 3.14 interpreter; see the verified compatibility issue in [python.md](python.md).
 
 The kit's README and dependency files define its current prerequisites and versions. They take precedence over the older standalone examples in this skill. A runtime supported by an SDK is not necessarily the build tool used by its starter.
 

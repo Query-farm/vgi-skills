@@ -155,6 +155,14 @@ def _run_checks(module, engine: str, project: Path, spec: dict, catalog: str, at
         result["extension_version"] = con.execute("SELECT extension_version FROM duckdb_extensions() WHERE extension_name='vgi'").fetchone()[0]
         result["extension_repository"] = "query_farm" if engine == "duckdb" else "community"
         result["platform"] = con.execute("PRAGMA platform").fetchone()[0]
+        result["native_engine_version"] = con.execute("SELECT version()").fetchone()[0]
+        if result["native_engine_version"].removeprefix("v") != "2.0.1":
+            raise ValueError(f"VGI verification requires engine 2.0.1, got {result['native_engine_version']}")
+        location = shlex.join(spec["worker"]) if os.name != "nt" else subprocess.list2cmdline(spec["worker"])
+        protocols = con.execute("SELECT protocol_version FROM vgi_protocols(?) WHERE protocol_name = 'vgi.v3'", [location]).fetchall()
+        if len(protocols) != 1 or not re.fullmatch(r"3\.4(?:\.\d+)?", str(protocols[0][0])):
+            raise ValueError(f"VGI verification requires protocol 3.4, got {protocols}")
+        result["protocol_version"] = protocols[0][0]
         con.execute(attach)
         for index, check in enumerate(spec["checks"]):
             item = {"name": check.get("name", f"check-{index + 1}"), "sql": check["sql"], "status": "failed"}

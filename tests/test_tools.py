@@ -63,7 +63,7 @@ class VerifierTests(unittest.TestCase):
         try:
             import duckdb
         except ImportError:
-            self.skipTest("Run with uv run --with duckdb==2.0.0 for real engine checks")
+            self.skipTest("Run with uv run --with duckdb==2.0.1 for real engine checks")
         fixture = ROOT / "examples/python-double"
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -147,7 +147,7 @@ class AttachOptionTests(unittest.TestCase):
         try:
             import duckdb
         except ImportError:
-            self.skipTest("Run with uv run --with duckdb==2.0.0 for real engine checks")
+            self.skipTest("Run with uv run --with duckdb==2.0.1 for real engine checks")
         # The fixture declares no attach options, so the extension must reject the
         # option by name: proof it reached ATTACH. The value must not appear anywhere.
         fixture = ROOT / "examples/python-double"

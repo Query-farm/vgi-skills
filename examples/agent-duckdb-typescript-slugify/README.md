@@ -13,7 +13,7 @@ npm run typecheck
 npm run verify:sql
 ```
 
-The verifier uses stock DuckDB 2.0.0 with the signed VGI extension from query_farm. It configures the repository in an isolated temporary directory and leaves `verification.json` with actual engine and extension versions, the ATTACH statement, and SQL assertion results.
+The verifier uses stock DuckDB 2.0.1 with the signed VGI extension from query_farm. It configures the repository in an isolated temporary directory and leaves `verification.json` with actual engine and extension versions, the ATTACH statement, and SQL assertion results.
 
 ## Use the function on a CSV
 

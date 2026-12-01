@@ -18,7 +18,7 @@ Install `uv`, then run from this directory:
 uv run demo.py
 ```
 
-This runs the agent's nine SQL assertions through stock DuckDB 2.0.0 and VGI from
+This runs the agent's nine SQL assertions through stock DuckDB 2.0.1 and VGI from
 `query_farm`, including multiple output batches and empty input. It then prints the
 exact `ATTACH` and query for your checkout and verifies this result:
 

@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--engine', choices=['duckdb', 'haybarn'], default='duckdb')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    package = 'duckdb==2.0.0' if args.engine == 'duckdb' else 'haybarn==2.0.0rc11'
+    package = 'duckdb==2.0.1' if args.engine == 'duckdb' else 'haybarn==2.0.1rc3'
     results = []
     for result_file in sorted((ROOT / '.eval-runs').glob('*/result.json')):
         run = json.loads(result_file.read_text())

@@ -8,7 +8,7 @@ Keep the entrypoints short. They describe the outcome, preserve the developer's 
 
 For Orchard, fetch the current connector contract rather than bundling release metadata. The first milestone is a real query returning the expected rows. Source compilation, unit tests, and transport tests are useful but cannot replace an engine integration test. The agent reports actual commands, versions, and failures. New projects ask for a language; existing projects retain their conventions.
 
-The packaged example is a worker, not a new native DuckDB extension binary. Current guidance uses Stock DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI protocol 3.4. Existing recorded fixtures retain their historical dependency pins and results. Check the selected engine’s VGI build for the relevant version and platform. Stock DuckDB uses the signed query_farm repository; Haybarn uses community.
+The packaged example is a worker, not a new native DuckDB extension binary. Current guidance uses Stock DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI protocol 3.4. Historical agent evaluation reports retain their original dependency pins and results. Current Python fixtures use Python 3.14 to avoid the SDK 0.55.2 binding failure on Python 3.13. Check the selected engine’s VGI build for the relevant version and platform. Stock DuckDB uses the signed query_farm repository; Haybarn uses community.
 
 ## Release checks
 

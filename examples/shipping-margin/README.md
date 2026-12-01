@@ -15,11 +15,11 @@ npm run typecheck
 npm run verify:sql
 ```
 
-The verifier installs VGI from Query Farm's signed repository in stock DuckDB 2.0.0, starts the actual worker, and checks seven SQL assertions. The tests include the displayed report, missing rates, NULL inputs, empty input, and 10,000 rows. Fifteen unit cases cover the shipping rule's boundaries.
+The verifier installs VGI from Query Farm's signed repository in stock DuckDB 2.0.1, starts the actual worker, and checks seven SQL assertions. The tests include the displayed report, missing rates, NULL inputs, empty input, and 10,000 rows. Fifteen unit cases cover the shipping rule's boundaries.
 
 ## Use it from SQL
 
-Open `uvx duckdb-cli==2.0.0` in this directory:
+Open `uvx duckdb-cli==2.0.1` in this directory:
 
 ```sql
 SET allow_extension_repositories = 'allowed';
