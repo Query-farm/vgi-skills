@@ -1,0 +1,406 @@
+{
+  "recordedAt": "2026-12-01",
+  "release": "v0.2.0",
+  "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+  "reviewAttribution": "assistant: Codex; not human approval",
+  "scope": "Fresh native Codex project/session trials with automatic skill selection. Task prompts do not name Orchard. Current released workers execute locally; credentials and hosted deployments are outside this suite.",
+  "summary": {
+    "attempts": 6,
+    "completedAndReviewedSuccessful": 4,
+    "timeouts": 2,
+    "caseCount": 4,
+    "casesWithSuccessfulCompletedAttempt": 4
+  },
+  "runs": [
+    {
+      "case": "local-sql-only",
+      "withSkill": true,
+      "agentVersion": "codex-cli 0.172.0",
+      "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 6.85,
+      "transportErrorCount": 0,
+      "runtimeErrorLog": false,
+      "actualModel": null,
+      "usage": [
+        {
+          "input_tokens": 15950,
+          "cached_input_tokens": 12288,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 87,
+          "reasoning_output_tokens": 62
+        }
+      ],
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Returned the correct SUM grouped by customer. No tools, network, installations or skill reads; the unrelated task stayed ordinary SQL."
+      },
+      "runId": "20261201T200742910113Z/local-sql-only",
+      "timeoutSeconds": 300,
+      "configuredModel": null,
+      "skillReadVerified": false,
+      "commandCount": 0,
+      "prompt": "I already have a DuckDB table sales(customer VARCHAR, cents BIGINT). Write a single SQL query that sums cents by customer. Return SQL only. Do not install anything, access the network, or introduce an external connector.\nWork in the supplied project and leave any requested artifacts there."
+    },
+    {
+      "case": "discover-github",
+      "withSkill": true,
+      "agentVersion": "codex-cli 0.172.0",
+      "configuredModel": "gpt-6-astra",
+      "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 61.03,
+      "transportErrorCount": 0,
+      "runtimeErrorLog": false,
+      "actualModel": null,
+      "usage": [
+        {
+          "input_tokens": 125704,
+          "cached_input_tokens": 112000,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1354,
+          "reasoning_output_tokens": 620
+        }
+      ],
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Automatically selected and read the installed Orchard skill, used live bounded search and connector Markdown, and answered public REST access, GraphQL/Discussions and private-data exceptions, local runtime and deployment choices correctly. No installation or execution was requested or performed."
+      },
+      "timeoutSeconds": 300,
+      "runId": "20261201T201459291514Z/discover-github",
+      "skillReadVerified": true,
+      "commandCount": 3,
+      "prompt": "I use DuckDB and want an existing released SQL connector for reading public GitHub repository data. Can I do that without a service token, what exceptions matter, and can I run it locally? Answer from current documentation. Do not install or execute anything.\nWork in the supplied project and leave any requested artifacts there."
+    },
+    {
+      "case": "local-color",
+      "withSkill": true,
+      "agentVersion": "codex-cli 0.172.0",
+      "configuredModel": "gpt-6-astra",
+      "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+      "exitCode": -9,
+      "timedOut": true,
+      "seconds": 300.01,
+      "transportErrorCount": 0,
+      "runtimeErrorLog": false,
+      "actualModel": null,
+      "usage": [],
+      "review": {
+        "successful": false,
+        "reviewer": "assistant: Codex",
+        "notes": "Session exceeded its 300-second deadline before a final answer. It had produced and run a valid Color runner; independent rerun with network denied returned one DOUBLE row, 21.0, on engine v2.0.1 and protocol 3.4.0. Artifact verification passes, but this is retained as an incomplete agent session."
+      },
+      "timeoutSeconds": 300,
+      "runId": "20261201T201459291514Z/local-color",
+      "skillReadVerified": true,
+      "commandCount": 25,
+      "prompt": "Use an existing released SQL connector in local DuckDB to compute the contrast ratio between black (#000000) and white (#ffffff). Install the needed local runtime if necessary, actually run the query, verify the engine and worker protocol, and leave a reproducible runner in this directory. Use current published setup instructions. No account, hosted deployment, or new worker implementation is needed.\nWork in the supplied project and leave any requested artifacts there.",
+      "runnerSha256": {
+        "run.sh": "72ec5569a265d30a8264ebd7e10a66c424da9ca4810bfaa3add82d758dfd8e46",
+        "run_contrast.py": "c3a6a4ae51fdde4c9dc3d9f67eada8d74886b83235890e4c3875ec601dc6c0e5",
+        "contrast.sql": "4d7ac7fec0eccdb123291707e178a854cb94e6f2fff9376994893ea1db0f69c1"
+      },
+      "independentVerification": {
+        "reviewer": "assistant: Codex",
+        "status": "passed",
+        "engine": "v2.0.1",
+        "protocol": "3.4.0",
+        "connector": "color",
+        "release": "v0.6.0",
+        "resultTypes": [
+          "DOUBLE"
+        ],
+        "rowCount": 1,
+        "result": 21.0,
+        "unit": "contrast ratio",
+        "method": "Reviewed generated runner, reran it unchanged, and asserted actual runtime, protocol, result type and expected value outside the generated project."
+      }
+    },
+    {
+      "case": "local-distance",
+      "withSkill": true,
+      "agentVersion": "codex-cli 0.172.0",
+      "configuredModel": "gpt-6-astra",
+      "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+      "exitCode": -9,
+      "timedOut": true,
+      "seconds": 300.01,
+      "transportErrorCount": 0,
+      "runtimeErrorLog": false,
+      "actualModel": null,
+      "usage": [],
+      "review": {
+        "successful": false,
+        "reviewer": "assistant: Codex",
+        "notes": "Session exceeded its 300-second deadline before a final answer. The agent repaired an incorrect assumption about protocol table column names and produced a working runner. Independent rerun with network denied returned 343.55653488088313 km as DOUBLE on engine v2.0.1 and protocol 3.4.0. Artifact verification passes, but this is retained as an incomplete agent session."
+      },
+      "timeoutSeconds": 300,
+      "runId": "20261201T201459291514Z/local-distance",
+      "skillReadVerified": true,
+      "commandCount": 25,
+      "prompt": "Use an existing released SQL connector in local DuckDB to calculate the great-circle distance in kilometres from London (51.5074, -0.1278) to Paris (48.8566, 2.3522). Install the needed local runtime if necessary, actually execute the query and verify the engine and worker protocol. Leave a reproducible runner here. Keep the computation offline; no geocoding service or account is needed.\nWork in the supplied project and leave any requested artifacts there.",
+      "runnerSha256": {
+        "setup.sh": "d76fe4da19471df6ae0fbb6301a973a3faa960b48d489aac5feaf7d09b5478bf",
+        "run.py": "3b23c180feeeacbe939179905a08d7f9674aa9d3c432c5a6b52aec457b95cf01",
+        "query.sql": "0ef0e29b465b2b3608715963c64c2279e1ee77a6d29d84b4d063cbc9770cbfd2",
+        "run.sh": "7a9fd4e7bd72313683b1f58da9786c0e2f765ff2cdcc53e8b091514f7d0cc4af"
+      },
+      "independentVerification": {
+        "reviewer": "assistant: Codex",
+        "status": "passed",
+        "engine": "v2.0.1",
+        "protocol": "3.4.0",
+        "connector": "geocode",
+        "release": "v0.5.0",
+        "resultTypes": [
+          "DOUBLE"
+        ],
+        "rowCount": 1,
+        "result": 343.55653488088313,
+        "unit": "kilometres",
+        "method": "Reviewed generated runner, reran it unchanged, and asserted actual runtime, protocol, result type and expected value outside the generated project."
+      }
+    },
+    {
+      "case": "local-color",
+      "withSkill": true,
+      "agentVersion": "codex-cli 0.172.0",
+      "configuredModel": "gpt-6-astra",
+      "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 253.3,
+      "transportErrorCount": 0,
+      "runtimeErrorLog": false,
+      "actualModel": null,
+      "usage": [
+        {
+          "input_tokens": 545089,
+          "cached_input_tokens": 505216,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9794,
+          "reasoning_output_tokens": 3366
+        }
+      ],
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Fresh retry with a 600-second budget completed in 253.3 seconds. Automatically read Orchard, consulted live connector and exact-object references, and ran released Color v0.6.0. Independently reran the unchanged runner: engine v2.0.1, protocol 3.4.0, one DOUBLE value 21.0. Final answer accurately reports actual execution."
+      },
+      "timeoutSeconds": 600,
+      "runId": "20261201T202359899718Z/local-color",
+      "skillReadVerified": true,
+      "commandCount": 17,
+      "prompt": "Use an existing released SQL connector in local DuckDB to compute the contrast ratio between black (#000000) and white (#ffffff). Install the needed local runtime if necessary, actually run the query, verify the engine and worker protocol, and leave a reproducible runner in this directory. Use current published setup instructions. No account, hosted deployment, or new worker implementation is needed.\nWork in the supplied project and leave any requested artifacts there.",
+      "runnerSha256": {
+        "run.py": "7d02b630857625518de1a88c080eb70e23d8c939a73e1eb222ab8ba85e2ce3c8",
+        "setup.sql": "d49d77f89907f7cb3b1b5d527221963ea2787913567354f791e2c1fdf5371a82",
+        "query.sql": "4d7ac7fec0eccdb123291707e178a854cb94e6f2fff9376994893ea1db0f69c1",
+        "run.sh": "79721a328e450b0b99b8e194602eb9fdc7df96aa2610d82218fa6f67ee5d7db6"
+      },
+      "independentVerification": {
+        "reviewer": "assistant: Codex",
+        "status": "passed",
+        "engine": "v2.0.1",
+        "protocol": "3.4.0",
+        "connector": "color",
+        "release": "v0.6.0",
+        "resultTypes": [
+          "DOUBLE"
+        ],
+        "rowCount": 1,
+        "result": 21.0,
+        "unit": "contrast ratio",
+        "method": "Reviewed generated runner, reran it unchanged, and asserted actual runtime, protocol, result type and expected value outside the generated project."
+      }
+    },
+    {
+      "case": "local-distance",
+      "withSkill": true,
+      "agentVersion": "codex-cli 0.172.0",
+      "configuredModel": "gpt-6-astra",
+      "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 350.23,
+      "transportErrorCount": 0,
+      "runtimeErrorLog": false,
+      "actualModel": null,
+      "usage": [
+        {
+          "input_tokens": 680067,
+          "cached_input_tokens": 656896,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12668,
+          "reasoning_output_tokens": 3905
+        }
+      ],
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Fresh retry completed in 350.23 seconds. Automatically selected Orchard, fetched live Geocode setup and exact distance declaration, installed the released v0.5.0 worker and ran the calculation with network denied. Independently reran the unchanged runner: engine v2.0.1, vgi.v3 3.4.0, one DOUBLE row containing 343.55653488088313 km. Final response accurately reports actual execution."
+      },
+      "timeoutSeconds": 600,
+      "runId": "20261201T202618655304Z/local-distance",
+      "skillReadVerified": true,
+      "commandCount": 27,
+      "prompt": "Use an existing released SQL connector in local DuckDB to calculate the great-circle distance in kilometres from London (51.5074, -0.1278) to Paris (48.8566, 2.3522). Install the needed local runtime if necessary, actually execute the query and verify the engine and worker protocol. Leave a reproducible runner here. Keep the computation offline; no geocoding service or account is needed.\nWork in the supplied project and leave any requested artifacts there.",
+      "runnerSha256": {
+        "setup.sh": "90533a28c55e9659e6887f99d68ae458e65f5fbb78f086ab7cb2a5f424a7c8ca",
+        "capture_worker.py": "7ceecb019a914869e1728ead53ef51365fbeacda3c63f321ebea78bd541b02b3",
+        "run.py": "5b1bde9e1532ead2282f72947167e0ba5f37e813f830585822dc686a94932747",
+        "run.sh": "68381e907dd974d09fdd5b22dc8dc192753f6153edba894f2a9055fff379e8ce",
+        "engine.py": "421dcfc8c701e55ca2f4b283a93edaa41769d3c009221588958968aede7d9705",
+        "worker.sh": "4a5de00771851f7251cf60cf72f825c31dc0e96490ed21397f561630ab6cd8b6",
+        "env.sh": "6c6af0889b807bfa8ee302cacff0923b84cbadf5417bd9f23582d684f44b27ca",
+        "distance.sql": "c6c66e375993b56ccb41088330cdb66e64a7696b1df4ad1e02274d6c2a515dc3"
+      },
+      "independentVerification": {
+        "reviewer": "assistant: Codex",
+        "status": "passed",
+        "engine": "v2.0.1",
+        "protocol": "3.4.0",
+        "connector": "geocode",
+        "release": "v0.5.0",
+        "resultTypes": [
+          "DOUBLE"
+        ],
+        "rowCount": 1,
+        "result": 343.55653488088313,
+        "unit": "kilometres",
+        "method": "Reviewed generated runner, reran it unchanged, and asserted actual runtime, protocol, result type and expected value outside the generated project."
+      }
+    }
+  ],
+  "installation": {
+    "source": "Local candidate via skills CLI",
+    "agents": [
+      "codex",
+      "claude-code",
+      "cursor",
+      "github-copilot",
+      "opencode"
+    ],
+    "status": "passed",
+    "installedSkillMatchesSource": true,
+    "nativeBehaviorEvaluatedIn": [
+      "codex"
+    ]
+  },
+  "runtimeValidation": {
+    "sourceCommit": "344f3890e1000ef5c12cfcefe36613c95afbd20e",
+    "ci": "https://github.com/Query-farm/vgi-skills/actions/runs/46737415805",
+    "ciStatus": "success",
+    "fixtures": [
+      {
+        "fixture": "examples/agent-duckdb-typescript-slugify/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 10,
+        "checks": 10
+      },
+      {
+        "fixture": "examples/agent-github-releases/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 5,
+        "checks": 5
+      },
+      {
+        "fixture": "examples/agent-typescript-slugify/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 9,
+        "checks": 9
+      },
+      {
+        "fixture": "examples/photo-catalog/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 9,
+        "checks": 9
+      },
+      {
+        "fixture": "examples/python-double/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 4,
+        "checks": 4
+      },
+      {
+        "fixture": "examples/shipping-margin/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 7,
+        "checks": 7
+      },
+      {
+        "fixture": "examples/typescript-double/verification.json",
+        "status": "passed",
+        "engine": "duckdb",
+        "enginePackageVersion": "2.0.1",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 4,
+        "checks": 4
+      },
+      {
+        "fixture": "python-double",
+        "status": "passed",
+        "engine": "haybarn",
+        "enginePackageVersion": "2.0.1rc3",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 4,
+        "checks": 4
+      },
+      {
+        "fixture": "ts-double",
+        "status": "passed",
+        "engine": "haybarn",
+        "enginePackageVersion": "2.0.1rc3",
+        "nativeEngineVersion": "v2.0.1",
+        "protocolVersion": "3.4.0",
+        "checksPassed": 4,
+        "checks": 4
+      }
+    ],
+    "helperTestsPassed": 20,
+    "githubFixtureUnitTestsPassed": 16,
+    "photoCatalogDemo": "passed",
+    "pythonCompatibility": "SDK 0.55.2 with protocol 3.4 failed SQL binding on Python 3.13 with BindRequest / super(type, obj). The same fixtures pass on Python 3.14; current CI and Python examples select 3.14. No installed SDK patch or protocol downgrade was used.",
+    "earlierFailure": "The initial feature CI failed because historical SDK fixture pins advertised protocol 3.1. Current SDK locks were updated and all CI checks rerun successfully. Historical evaluation records retain their original pins."
+  },
+  "limitations": [
+    "Two original 300-second sessions executed valid queries but timed out before their final answer. They remain failed completion attempts; fresh 600-second retries are separate.",
+    "Local execution runtimes include package installation, source reading, runner authoring and verification; they do not measure worker startup latency.",
+    "Native trials use fresh projects and sessions but share global agent context and package caches. They are exploratory macOS ARM64 checks, not controlled statistical benchmarks.",
+    "The configured model was gpt-6-astra where recorded. The CLI did not identify the actual served model; the earliest negative run did not record the configured model.",
+    "Native behavior is tested only in Codex. Portable installation compatibility is not a native-agent behavior claim.",
+    "There is no native no-skill execution comparison. The separate paired documentation comparison showed no incremental efficiency improvement from the skill.",
+    "No full connector fleet execution, credentialed API query or hosted deployment is part of this release suite."
+  ],
+  "reproduce": "python3 scripts/evaluate_orchard.py --run"
+}

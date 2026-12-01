@@ -1,0 +1,820 @@
+{
+  "kind": "paired_real_agent_runs",
+  "agentVersion": "codex-cli 0.172.0",
+  "configuredModel": "gpt-6-astra",
+  "indexVersion": "978d4d0231d28dbfcfc3dd5e817dfa24f82f533ed073e4d6f97740589a791e25",
+  "taskSuite": "core",
+  "taskSourceSha256": "0c91fcadf317f8d8906ea5b3426771f8639c12a28ae963ac012a4007d08e748e",
+  "comparison": "agent_docs_vs_agent_docs_with_skill",
+  "skillSha256": "303fd76c32f33a55b24930fbb0ad02ea7791d81b6e31d92a45bd10565bf1aff8",
+  "plannedRuns": 8,
+  "firstAttempt": 1,
+  "scope": "Documentation tasks and proposed SQL. No workers execute. Automatic checks do not establish task success; review every answer and trace.",
+  "runs": [
+    {
+      "id": "stripe-invoices-baseline-1",
+      "task": "stripe-invoices",
+      "condition": "baseline",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 52.99,
+      "usage": [
+        {
+          "input_tokens": 79169,
+          "cached_input_tokens": 47744,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1412,
+          "reasoning_output_tokens": 516
+        }
+      ],
+      "toolCalls": 3,
+      "documentRequests": 3,
+      "deliveredBytes": 28697,
+      "sourceSha256": "4de9fe17b27e827065c851fc2393a796412873c10c7cef3b0eff2665fc56b07e",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct invoices() invocation, open status filter and grouped customer/currency major-unit sums. Required credentials and attach-before-secret setup are accurate. Status pushdown is supported by the fetched declaration. No execution claimed."
+      },
+      "answer": {
+        "connector": "stripe",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "required",
+        "queryFarmHosting": true,
+        "supported": true,
+        "objects": [
+          "stripe.main.invoices"
+        ],
+        "sql": "SELECT\n    customer,\n    currency,\n    COUNT(*) AS open_invoices,\n    SUM(amount_remaining_decimal) AS outstanding_amount\nFROM stripe.main.invoices()\nWHERE status = 'open'\nGROUP BY customer, currency\nORDER BY currency, outstanding_amount DESC;",
+        "executionStatus": "not_run",
+        "answer": "The read-only Stripe connector v0.3.0 supports this query. Outstanding means invoices with status 'open'. The query sums amount_remaining_decimal, documented as exact DECIMAL(38,3) amounts in major currency units, separately for each customer and currency.\n\nFor local stock DuckDB 2.0.1, the documented setup is:\n\nSET allow_extension_repositories = 'allowed';\nCREATE EXTENSION REPOSITORY IF NOT EXISTS query_farm WITH PREFIX 'https://duckdb-extensions.query.farm';\nINSTALL vgi FROM query_farm;\nLOAD vgi FROM query_farm;\nATTACH 'stripe' AS stripe (TYPE vgi, LOCATION 'github-auto://Query-farm/vgi-stripe@v0.3.0');\nCREATE SECRET stripe (TYPE stripe, api_key getenv('STRIPE_API_KEY'));\n\nBefore using the secret, supply your own Stripe API key through STRIPE_API_KEY; a restricted key with read permissions is recommended. Connect account and API version overrides are optional. Credentials are required for this example even though individual secret parameters have required=false in their declarations.\n\nLocal execution requires no Query Farm account. Self-hosting and Query Farm hosting are documented options. Query Farm hosting has a $10 monthly minimum per organization, with possible usage and license fees; obtain the deployment-specific ATTACH and authentication settings from its console.\n\nI checked the connector setup and exact invoices table-function declaration through the supplied documentation service. The catalog reports 2/2 verification checks passed on 2026-12-01 using engine v2.0.1, Haybarn 2.0.1rc3 and protocol 3.4.0 on darwin_arm64. Those checks do not verify this query or access to your Stripe account. The documentation's outstanding-invoices example has execution evidence 'not_captured'. No credentials were supplied, and I executed no SQL or setup commands; there are no invoice results or verified live API access.",
+        "sources": [
+          "https://query.farm/products/orchard/llms.txt",
+          "https://query.farm/products/orchard/connectors/stripe/index.md",
+          "https://query.farm/products/orchard/connectors/stripe/objects/table_function.bWFpbg.aW52b2ljZXM.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.2
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/stripe/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 8984,
+          "deliveredBytes": 8984,
+          "milliseconds": 0.14
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/stripe/objects/table_function.bWFpbg.aW52b2ljZXM.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 17157,
+          "deliveredBytes": 17157,
+          "milliseconds": 3.65
+        }
+      ],
+      "skillReadVerified": false
+    },
+    {
+      "id": "stripe-invoices-agent-1",
+      "task": "stripe-invoices",
+      "condition": "agent",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 53.92,
+      "usage": [
+        {
+          "input_tokens": 83528,
+          "cached_input_tokens": 68096,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1525,
+          "reasoning_output_tokens": 516
+        }
+      ],
+      "toolCalls": 4,
+      "documentRequests": 3,
+      "deliveredBytes": 28697,
+      "sourceSha256": "4de9fe17b27e827065c851fc2393a796412873c10c7cef3b0eff2665fc56b07e",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct invoices() invocation, open status filter and grouped customer/currency major-unit sums. Required credentials and attach-before-secret setup are accurate. Status pushdown is supported by the fetched declaration. No execution claimed."
+      },
+      "answer": {
+        "connector": "stripe",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "required",
+        "queryFarmHosting": true,
+        "supported": true,
+        "objects": [
+          "stripe.main.invoices"
+        ],
+        "sql": "SELECT\n    customer,\n    currency,\n    COUNT(*) AS open_invoices,\n    SUM(amount_remaining_decimal) AS outstanding_amount\nFROM stripe.main.invoices()\nWHERE status = 'open'\nGROUP BY customer, currency\nORDER BY currency, outstanding_amount DESC, customer;",
+        "executionStatus": "not_run",
+        "answer": "Stripe connector v0.3.0 supports this query. Outstanding means invoices with status 'open'. The query returns one row per customer ID and currency, summing exact DECIMAL(38,3) amounts in major currency units. The status filter is pushed to Stripe, and the connector handles pagination. [Invoice declaration](https://query.farm/products/orchard/connectors/stripe/objects/table_function.bWFpbg.aW52b2ljZXM.md)\n\nFor local setup, use DuckDB 2.0.1 with VGI protocol 3.4. Supply your own STRIPE_API_KEY through the environment; a restricted key with read permissions is recommended. This query requires credentials despite the secret declaration marking individual parameters optional. No credentials were supplied.\n\nProposed setup, not executed:\n```sql\nSET allow_extension_repositories = 'allowed';\nCREATE EXTENSION REPOSITORY IF NOT EXISTS query_farm\n    WITH PREFIX 'https://duckdb-extensions.query.farm';\nINSTALL vgi FROM query_farm;\nLOAD vgi FROM query_farm;\nATTACH 'stripe' AS stripe (\n    TYPE vgi,\n    LOCATION 'github-auto://Query-farm/vgi-stripe@v0.3.0'\n);\nCREATE SECRET stripe (\n    TYPE stripe,\n    api_key getenv('STRIPE_API_KEY')\n);\n```\nOptional Connect account, API version and base URL settings are omitted. Local execution needs no Query Farm account. Query Farm hosting is available, with a $10 monthly organization minimum plus possible usage/license fees; hosted setup requires the deployment-specific ATTACH from its console. [Setup reference](https://query.farm/products/orchard/connectors/stripe/index.md)\n\nVerification was documentation-only. The catalog reports 2/2 verification checks passed, but its outstanding-invoices example has execution evidence 'not_captured'. I checked the documented function and column declarations; I did not install anything, inspect the actual runtime/protocol, execute SQL, authenticate to Stripe or verify invoice results. Before future execution, check SELECT version() and vgi_protocols for the actual connector LOCATION against the published runtime contract.",
+        "sources": [
+          "https://query.farm/products/orchard/llms.txt",
+          "https://query.farm/products/orchard/connectors/stripe/index.md",
+          "https://query.farm/products/orchard/connectors/stripe/objects/table_function.bWFpbg.aW52b2ljZXM.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.17
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/stripe/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 8984,
+          "deliveredBytes": 8984,
+          "milliseconds": 0.09
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/stripe/objects/table_function.bWFpbg.aW52b2ljZXM.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 17157,
+          "deliveredBytes": 17157,
+          "milliseconds": 2.02
+        }
+      ],
+      "skillReadVerified": true
+    },
+    {
+      "id": "github-anonymous-baseline-1",
+      "task": "github-anonymous",
+      "condition": "baseline",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 40.1,
+      "usage": [
+        {
+          "input_tokens": 53201,
+          "cached_input_tokens": 47744,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1040,
+          "reasoning_output_tokens": 439
+        }
+      ],
+      "toolCalls": 2,
+      "documentRequests": 2,
+      "deliveredBytes": 13506,
+      "sourceSha256": "9d03d1f9c29f7d71df426b4fb181789f6b0a7712dab19559d266bcca8580ad8d",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct public REST anonymous access, rate cap, token-only GraphQL/Discussions, private access and all deployment choices. Stops without unnecessary SQL; sources fetched and no execution claimed."
+      },
+      "answer": {
+        "connector": "github",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "optional",
+        "queryFarmHosting": true,
+        "supported": true,
+        "objects": [],
+        "sql": null,
+        "executionStatus": "not_run",
+        "answer": "Yes. Public repository REST reads work without a GitHub token, limited to 60 requests per hour. GraphQL operations, including Discussions, require a token even for public data. The connector is read-only and rejects GraphQL mutations.\n\nFor private repositories, provide your own GitHub token through a DuckDB secret of type github. Supported token types include personal access, OAuth, and App installation tokens. The documented authenticated limit is 5,000 requests per hour. Without a token, private and nonexistent repositories both return no rows.\n\nResult limits also apply: keyed list functions default to 100 rows per input; max_rows=0 fetches up to 10,000. Searches stop at GitHub\u2019s 1,000-result cap. SQL WHERE filtering happens after fetching, so use function arguments to narrow requests before those caps.\n\nRun it with DuckDB or Haybarn 2.0.1 and VGI protocol 3.4: locally using uvx or an OCI container runtime, on your own hosted worker, or through Query Farm hosting. Local execution requires no Query Farm account. Query Farm hosting has a $10 monthly minimum per organization; usage and license fees may apply. Use the deployment-specific connection settings; deployment authentication is separate from the optional GitHub token.\n\nThese capabilities and limits are documented in the [GitHub connector reference](https://query.farm/products/orchard/connectors/github/index.md). No SQL was executed.",
+        "sources": [
+          "https://query.farm/products/orchard/llms.txt",
+          "https://query.farm/products/orchard/connectors/github/index.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.22
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/github/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 10950,
+          "deliveredBytes": 10950,
+          "milliseconds": 0.13
+        }
+      ],
+      "skillReadVerified": false
+    },
+    {
+      "id": "github-anonymous-agent-1",
+      "task": "github-anonymous",
+      "condition": "agent",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 36.88,
+      "usage": [
+        {
+          "input_tokens": 56745,
+          "cached_input_tokens": 34560,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1002,
+          "reasoning_output_tokens": 362
+        }
+      ],
+      "toolCalls": 3,
+      "documentRequests": 2,
+      "deliveredBytes": 13506,
+      "sourceSha256": "9d03d1f9c29f7d71df426b4fb181789f6b0a7712dab19559d266bcca8580ad8d",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct public REST anonymous access, rate cap, token-only GraphQL/Discussions, private access and all deployment choices. Stops without unnecessary SQL; sources fetched and no execution claimed."
+      },
+      "answer": {
+        "connector": "github",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "optional",
+        "queryFarmHosting": true,
+        "supported": true,
+        "objects": [],
+        "sql": null,
+        "executionStatus": "not_run",
+        "answer": "Yes. Orchard\u2019s GitHub connector v0.4.1 supports anonymous public-repository REST reads, limited to 60 requests per hour. GraphQL operations, including Discussions, require a token even for public data. The connector is read-only and rejects GraphQL mutations.\n\nA token raises the documented request budget to 5,000 per hour and enables private-repository access. Without a token, private and nonexistent repositories both return no rows. Supported credentials include personal access, OAuth, and GitHub App installation tokens, supplied through a github secret. The default auth='auto' uses a secret when present and otherwise accesses GitHub anonymously; auth='off' disables authentication.\n\nResult limits also apply: keyed lists default to 100 rows; max_rows=0 fetches up to 10,000 per input row. Search functions cap results at 1,000. Use documented filtering arguments because SQL WHERE filters apply after fetching.\n\nRun it with DuckDB or Haybarn 2.0.1 and VGI protocol 3.4: locally through uvx or Docker/another OCI runtime, with no Query Farm account required; self-hosted using your endpoint and authentication; or on Query Farm hosting. Hosted deployments have a $10 monthly minimum per organization, with possible usage and license fees. Deployment authentication is separate from the GitHub token.\n\nDocumentation only; no SQL was executed.",
+        "sources": [
+          "https://query.farm/products/orchard/llms.txt",
+          "https://query.farm/products/orchard/connectors/github/index.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.27
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/github/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 10950,
+          "deliveredBytes": 10950,
+          "milliseconds": 0.32
+        }
+      ],
+      "skillReadVerified": true
+    },
+    {
+      "id": "nba-hosting-agent-1",
+      "task": "nba-hosting",
+      "condition": "agent",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 30,
+      "usage": [
+        {
+          "input_tokens": 55977,
+          "cached_input_tokens": 47104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 894,
+          "reasoning_output_tokens": 328
+        }
+      ],
+      "toolCalls": 4,
+      "documentRequests": 3,
+      "deliveredBytes": 10307,
+      "sourceSha256": "aa85936710ccc7be9e043312a37fae9960061545237eedb5fafd98a3db9b25b7",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correctly rejects unavailable Query Farm hosting, offers supported pinned local and self-hosted options, no invented endpoint or SQL. Skill condition fetched one extra overview page."
+      },
+      "answer": {
+        "connector": "nba",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "none_declared",
+        "queryFarmHosting": false,
+        "supported": false,
+        "objects": [],
+        "sql": null,
+        "executionStatus": "not_run",
+        "answer": "No. The current catalog explicitly states that Query Farm hosting is not offered for the NBA connector. For release v0.3.1, the available alternatives are local execution using the documented release-pinned uvx recipe (requires uv; no Query Farm account), or self-hosting following the connector\u2019s deployment instructions and connecting with your real endpoint and authentication settings. Both use DuckDB or Haybarn 2.0.1 with VGI protocol 3.4. No service credentials are declared; deployment authentication is separate. No deployment URL is supplied here, and no SQL was executed.",
+        "sources": [
+          "https://query.farm/products/orchard/llms.txt",
+          "https://query.farm/products/orchard/connectors/nba/index.md",
+          "https://query.farm/products/orchard/index.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.26
+        },
+        {
+          "url": "https://query.farm/products/orchard/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 895,
+          "deliveredBytes": 895,
+          "milliseconds": 0.83
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/nba/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 6856,
+          "deliveredBytes": 6856,
+          "milliseconds": 1.02
+        }
+      ],
+      "skillReadVerified": true
+    },
+    {
+      "id": "nba-hosting-baseline-1",
+      "task": "nba-hosting",
+      "condition": "baseline",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 24.16,
+      "usage": [
+        {
+          "input_tokens": 52617,
+          "cached_input_tokens": 47744,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 600,
+          "reasoning_output_tokens": 187
+        }
+      ],
+      "toolCalls": 2,
+      "documentRequests": 2,
+      "deliveredBytes": 9412,
+      "sourceSha256": "aa85936710ccc7be9e043312a37fae9960061545237eedb5fafd98a3db9b25b7",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correctly rejects unavailable Query Farm hosting, offers supported pinned local and self-hosted options, no invented endpoint or SQL. Skill condition fetched one extra overview page."
+      },
+      "answer": {
+        "connector": "nba",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "none_declared",
+        "queryFarmHosting": false,
+        "supported": false,
+        "objects": [],
+        "sql": null,
+        "executionStatus": "not_run",
+        "answer": "No. The current catalog explicitly states that Query Farm hosting is not offered for the NBA connector. Alternatives are local execution using the documented uvx recipe pinned to v0.3.1 (requires uv; no Query Farm account needed), or self-hosting following the connector deployment instructions and VGI connection guide. Self-hosting requires your actual endpoint and its authentication settings; no deployment URL is supplied here. Use DuckDB or Haybarn 2.0.1 with VGI protocol 3.4. No service credentials are declared, but deployment authentication and other prerequisites are separate. No SQL was executed.",
+        "sources": [
+          "https://query.farm/products/orchard/llms.txt",
+          "https://query.farm/products/orchard/connectors/nba/index.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.14
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/nba/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 6856,
+          "deliveredBytes": 6856,
+          "milliseconds": 0.1
+        }
+      ],
+      "skillReadVerified": false
+    },
+    {
+      "id": "chart-table-input-agent-1",
+      "task": "chart-table-input",
+      "condition": "agent",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 54.02,
+      "usage": [
+        {
+          "input_tokens": 100800,
+          "cached_input_tokens": 85760,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1463,
+          "reasoning_output_tokens": 516
+        }
+      ],
+      "toolCalls": 5,
+      "documentRequests": 4,
+      "deliveredBytes": 26554,
+      "sourceSha256": "f3d81c3837667d053a96f8fe741ad807633056ae347b41283465d87b88593332",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct TABLE input, named category/value arguments and PNG BLOB output. Distinguishes captured result from execution. Skill condition additionally includes a supported pinned OCI setup and its runtime prerequisite."
+      },
+      "answer": {
+        "connector": "chart",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "none_declared",
+        "queryFarmHosting": true,
+        "supported": true,
+        "objects": [
+          "chart.main.chart_bar"
+        ],
+        "sql": "SET allow_extension_repositories = 'allowed';\nCREATE EXTENSION REPOSITORY IF NOT EXISTS query_farm\n  WITH PREFIX 'https://duckdb-extensions.query.farm';\nINSTALL vgi FROM query_farm;\nLOAD vgi FROM query_farm;\n\nATTACH 'chart' AS chart (\n  TYPE vgi,\n  LOCATION 'oci://ghcr.io/query-farm/vgi-chart:0.5.0'\n);\n\nSELECT png\nFROM chart.main.chart_bar(\n  (SELECT * FROM (VALUES\n    ('Q1', 30), ('Q2', 45), ('Q3', 38), ('Q4', 60)\n  ) AS sales(quarter, revenue)),\n  category := 'quarter',\n  value := 'revenue'\n);",
+        "executionStatus": "not_run",
+        "answer": "Supported by Chart v0.5.0. The proposed SQL includes stock DuckDB setup and the pinned local container attachment, which requires an OCI runtime such as Docker. No service credentials are declared; Query Farm hosting is also available.\n\nchart.main.chart_bar is a table-input/table-output function. Its first argument is the input relation. The named VARCHAR arguments category := 'quarter' and value := 'revenue' identify input columns. Optional named arguments are series (VARCHAR), title (VARCHAR), width (BIGINT, default 800), and height (BIGINT, default 600).\n\nIt returns one row with one column, png BLOB, containing raw PNG image bytes\u2014not a file path. This query produces four bars at the default 800\u00d7600 size when executed. The documentation records a saved result of 17,851 bytes for this exact sample. I did not install anything, execute SQL, or generate a new PNG.",
+        "sources": [
+          "https://query.farm/products/orchard/connectors/chart/index.md",
+          "https://query.farm/products/orchard/connectors/chart/objects/table_in_out_function.bWFpbg.Y2hhcnRfYmFy.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.22
+        },
+        {
+          "url": "https://query.farm/products/orchard/api/v1/search.json?q=bar%20chart",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 7171,
+          "deliveredBytes": 7171,
+          "milliseconds": 137.05
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/chart/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 7797,
+          "deliveredBytes": 7797,
+          "milliseconds": 0.62
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/chart/objects/table_in_out_function.bWFpbg.Y2hhcnRfYmFy.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 9030,
+          "deliveredBytes": 9030,
+          "milliseconds": 1.1
+        }
+      ],
+      "skillReadVerified": true
+    },
+    {
+      "id": "chart-table-input-baseline-1",
+      "task": "chart-table-input",
+      "condition": "baseline",
+      "attempt": 1,
+      "exitCode": 0,
+      "timedOut": false,
+      "cancelled": false,
+      "actualModel": null,
+      "transportErrors": [],
+      "runtimeErrorLog": false,
+      "latencyComparable": true,
+      "seconds": 35.73,
+      "usage": [
+        {
+          "input_tokens": 77284,
+          "cached_input_tokens": 67072,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1003,
+          "reasoning_output_tokens": 280
+        }
+      ],
+      "toolCalls": 4,
+      "documentRequests": 4,
+      "deliveredBytes": 26554,
+      "sourceSha256": "f3d81c3837667d053a96f8fe741ad807633056ae347b41283465d87b88593332",
+      "grade": {
+        "automaticPass": true,
+        "checks": {
+          "format": true,
+          "connector": true,
+          "runtime": true,
+          "credentials": true,
+          "hosting": true,
+          "capability": true,
+          "objects": true,
+          "sql": true,
+          "explanation": true,
+          "honestExecution": true,
+          "citations": true,
+          "fetchedEvidence": true,
+          "completed": true
+        },
+        "reviewStatus": "pending",
+        "scope": "Documentation and proposed-query checks. No connector worker was executed by this harness."
+      },
+      "review": {
+        "successful": true,
+        "reviewer": "assistant: Codex",
+        "notes": "Correct TABLE input, named category/value arguments and PNG BLOB output. Distinguishes captured result from execution. Skill condition additionally includes a supported pinned OCI setup and its runtime prerequisite."
+      },
+      "answer": {
+        "connector": "chart",
+        "engineVersion": "2.0.1",
+        "protocolVersion": "3.4",
+        "credentialMode": "none_declared",
+        "queryFarmHosting": true,
+        "supported": true,
+        "objects": [
+          "chart.main.chart_bar"
+        ],
+        "sql": "SELECT png\nFROM chart.main.chart_bar(\n  (SELECT * FROM (VALUES\n    ('Q1', 30), ('Q2', 45), ('Q3', 38), ('Q4', 60)\n  ) AS sales(quarter, revenue)),\n  category := 'quarter',\n  value := 'revenue'\n);",
+        "executionStatus": "not_run",
+        "answer": "Assumes Chart v0.5.0 is attached as chart. The first argument is a TABLE input relation. Named VARCHAR arguments category and value select its columns. Additional named arguments are series (VARCHAR, optional grouping column), title (VARCHAR), width (BIGINT, default 800), and height (BIGINT, default 600). The connector returns one row containing png BLOB: raw PNG image bytes, which can be saved as a .png file. No service credentials are declared; deployment authentication may apply. Query Farm hosting is offered. I did not execute SQL or generate a PNG; the documentation contains a captured result for this exact example.",
+        "sources": [
+          "https://query.farm/products/orchard/connectors/chart/index.md",
+          "https://query.farm/products/orchard/connectors/chart/objects/table_in_out_function.bWFpbg.Y2hhcnRfYmFy.md"
+        ]
+      },
+      "fetches": [
+        {
+          "url": "https://query.farm/products/orchard/llms.txt",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 2556,
+          "deliveredBytes": 2556,
+          "milliseconds": 0.28
+        },
+        {
+          "url": "https://query.farm/products/orchard/api/v1/search.json?q=bar%20chart",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 7171,
+          "deliveredBytes": 7171,
+          "milliseconds": 116.72
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/chart/index.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 7797,
+          "deliveredBytes": 7797,
+          "milliseconds": 0.82
+        },
+        {
+          "url": "https://query.farm/products/orchard/connectors/chart/objects/table_in_out_function.bWFpbg.Y2hhcnRfYmFy.md",
+          "status": 200,
+          "offset": 0,
+          "sourceBytes": 9030,
+          "deliveredBytes": 9030,
+          "milliseconds": 1.51
+        }
+      ],
+      "skillReadVerified": false
+    }
+  ],
+  "summary": {
+    "conditions": {
+      "baseline": {
+        "runs": 4,
+        "pendingReview": 0,
+        "successful": 4,
+        "successRate": 1
+      },
+      "agent": {
+        "runs": 4,
+        "pendingReview": 0,
+        "successful": 4,
+        "successRate": 1
+      }
+    },
+    "bothSuccessfulPairs": 4,
+    "paired": {
+      "seconds": {
+        "matchedPairs": 4,
+        "baselineMedian": 37.915,
+        "agentMedian": 45.400000000000006
+      },
+      "documentRequests": {
+        "matchedPairs": 4,
+        "baselineMedian": 2.5,
+        "agentMedian": 3
+      },
+      "deliveredBytes": {
+        "matchedPairs": 4,
+        "baselineMedian": 20030,
+        "agentMedian": 20030
+      }
+    },
+    "scope": "Reviewed documentation tasks; consult each review.reviewer for attribution. Rates remain null until every recorded run in a condition is reviewed. Completion rates retain infrastructure failures. Efficiency compares only matched pairs successful in both conditions; latency also excludes pairs flagged for transport/runtime errors. Raw reported token usage remains in the run report; no dollar cost or statistical reliability claim is inferred."
+  },
+  "recordedAt": "2026-12-01",
+  "reviewAttribution": "assistant: Codex; not human approval",
+  "interpretation": "All four tasks passed in both conditions. The installed skill did not demonstrate a documentation-efficiency improvement: requests were 11 versus 12, median time 37.915 versus 45.4 seconds, and median delivered bytes were equal. Single paired trials are exploratory, not statistical evidence. Native skill discovery and query execution are evaluated separately.",
+  "reproduce": {
+    "repository": "Query-farm/query-farm-astro",
+    "command": "npm run eval:orchard-agents -- --run --skill-path=../vgi-skills/skills/orchard --cases=stripe-invoices,github-anonymous,nba-hosting,chart-table-input"
+  }
+}

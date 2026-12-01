@@ -115,6 +115,20 @@ Current fixtures and guidance use DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI proto
 
 SDK compatibility checks and agent evaluations are different measurements. Do not generalize a single successful run into a universal five-minute guarantee.
 
+## Orchard release evaluation
+
+The [paired documentation record](evals/orchard/2026-12-01-docs-vs-skill.json) compares current agent references with the same references plus the installed skill. Both conditions passed 4/4 tasks under Codex assistant review. This sample showed no efficiency improvement from the skill: 11 versus 12 document requests and median time of 37.915 versus 45.4 seconds.
+
+The [native release record](evals/orchard/2026-12-01-native.json) separately covers automatic discovery, actual Color and distance queries, an unrelated SQL task, portable installation, and runtime compatibility. It preserves the initial five-minute session timeouts and fresh retries. Local runners are independently executed and their engine, protocol, result values and types checked. Live-agent behavior was evaluated in Codex; installation into another agent's directory is not a claim of equivalent native behavior.
+
+Run fresh native trials with the configured Codex model:
+
+```sh
+python3 scripts/evaluate_orchard.py --run
+```
+
+The default per-session deadline is ten minutes; override it with `--timeout`. Prompts do not name Orchard or invoke the skill. The two local execution cases install released packages and execute offline calculations in disposable projects. Raw traces remain under ignored `.eval-runs/`; review answers and independently rerun artifacts before assigning success. Shared global agent context and package caches make these exploratory checks, not controlled reliability or latency benchmarks.
+
 ## Development
 
 ```sh

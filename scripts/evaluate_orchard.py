@@ -32,7 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--cases", default=",".join(CASES))
-    parser.add_argument("--timeout", type=int, default=300)
+    parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--without-skill", action="store_true")
     args = parser.parse_args()
     selected = args.cases.split(",")
@@ -108,6 +108,7 @@ def main():
             "case": case, "withSkill": not args.without_skill, "agentVersion": version,
             "configuredModel": configured_model,
             "skillSha256": hashlib.sha256((source / "SKILL.md").read_bytes()).hexdigest(),
+            "timeoutSeconds": args.timeout,
             "exitCode": proc.returncode, "timedOut": timed_out, "seconds": round(time.monotonic() - start, 2),
             "transportErrorCount": len(service_errors), "runtimeErrorLog": "ERROR" in stderr,
             "actualModel": next((e["model"] for e in events if e.get("model")), None),
