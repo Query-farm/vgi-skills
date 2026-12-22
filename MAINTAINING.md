@@ -74,9 +74,20 @@ The [onboarding harness](evals/onboarding/README.md) separately tests the short 
 
 ## Marketplace release
 
-Keep the plugin version aligned in the Claude Code, Codex and Cursor manifests. The three plugins share the four directories under `skills/`. Validate a clean checkout with `python3 scripts/validate.py` and `claude plugin validate . --profile directory --strict`. Check the public installation in a disposable project with a fresh agent session.
+Keep the plugin version aligned in the Claude Code, Codex and Cursor manifests. The GitHub marketplace and portable installers use the full editions under `skills/`. Check the public installation in a disposable project with a fresh agent session.
 
-[Claude](https://claude.ai/directory/manage) and [Cursor](https://cursor.com/marketplace/publish) use the GitHub repository. For the [OpenAI plugin dashboard](https://platform.openai.com/plugins), build the skills-only ZIP from the release commit. It includes the local execution setting because the SQL checks start worker processes on the developer's machine.
+For the [Claude directory](https://claude.ai/directory/manage), select the repository `Query-farm/vgi-skills`, branch `main`, plugin folder **`claude-directory/vgi`**. The repository root includes executable helpers, example applications and package manifests outside the scope of the community submission. The folder is a self-contained plugin with four instruction-only skills. Keep their guidance current when a portable workflow changes. They rely on existing project tools and contain no bundled helpers. Preserve this distinction when updating either edition.
+
+Validate a clean checkout before each submission.
+
+```sh
+python3 scripts/validate.py
+claude plugin validate claude-directory/vgi --profile directory --strict
+```
+
+The local profile covers a subset of the portal checks. Run validation in the Claude portal against the submitted folder and current commit before requesting review.
+
+[Cursor](https://cursor.com/marketplace/publish) uses the repository root. For the [OpenAI plugin dashboard](https://platform.openai.com/plugins), build the skills-only ZIP from the release commit. It includes the local execution setting because the SQL checks start worker processes on the developer's machine.
 
 ```sh
 mkdir -p dist

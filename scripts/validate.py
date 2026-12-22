@@ -47,6 +47,50 @@ for icon in (listing["logo"], listing["composerIcon"], plugins["cursor"]["logo"]
     if not (root / icon).is_file():
         errors.append(f"Missing plugin artwork: {icon}")
 
+# Claude's public directory reviews the whole submitted folder. Keep this
+# edition strictly instruction-only, independent of the full GitHub plugin.
+directory = root / "claude-directory/vgi"
+manifest = ".claude-plugin/plugin.json"
+icon = ".claude-plugin/icon.png"
+allowed = {"README.md", "LICENSE", manifest, icon}
+allowed.update(f"skills/{skill.name}/SKILL.md" for skill in (root / "skills").iterdir() if skill.is_dir())
+actual = {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_symlink() or p.is_file()}
+for name in sorted(allowed - actual):
+    errors.append(f"Claude directory missing file: {name}")
+for name in sorted(actual - allowed):
+    errors.append(f"Claude directory unexpected file: {name}")
+
+text_bytes = 0
+for name in sorted(allowed & actual):
+    path = directory / name
+    if path.is_symlink() or path.stat().st_mode & 0o111:
+        errors.append(f"Claude directory requires regular non-executable files: {name}")
+        continue
+    if name == icon:
+        if path.read_bytes() != (root / icon).read_bytes():
+            errors.append("Claude directory icon differs from the reviewed plugin icon")
+        continue
+    text_bytes += path.stat().st_size
+    text = path.read_text(encoding="utf-8")
+    if "\x00" in text or text.startswith("#!"):
+        errors.append(f"Invalid Claude directory text file: {name}")
+    if name == manifest:
+        info = json.loads(text)
+        fields = {"name", "version", "description", "author", "homepage", "repository", "license"}
+        if set(info) != fields or info["author"] != {"name": "Query Farm"}:
+            errors.append("Unexpected Claude directory manifest fields")
+        for key in ("name", "version"):
+            if info.get(key) != plugins["claude"][key]:
+                errors.append(f"Claude directory plugin {key} differs from the full edition")
+    if name.endswith("SKILL.md"):
+        frontmatter = text.split("---\n", 2)
+        if len(frontmatter) != 3 or frontmatter[0] or not re.fullmatch(
+            rf"name: {re.escape(path.parent.name)}\ndescription: [^\n]+\n", frontmatter[1]
+        ):
+            errors.append(f"Expected only a matching skill name and description: {name}")
+if text_bytes > 500 * 1024:
+    errors.append("Claude directory text exceeds 500 KiB")
+
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"Validated {len(list((root / 'skills').iterdir()))} portable skills, references, manifests, and shared files.")
