@@ -1,26 +1,28 @@
 # VGI by Query Farm
 
-Bring existing code, files and APIs into SQL with Claude Code. VGI lets DuckDB and Haybarn call a separate program called a worker. Once a worker is attached, you can reuse it in SQL without an agent in the query path.
-
-## Four skills
+VGI lets DuckDB and Haybarn call application code through a separate program called a worker. These four skills help you choose a connector or expose your own code through SQL.
 
 | Skill | Example request |
 | --- | --- |
-| orchard | Is there an existing connector that can assign three photographers to three stages with the least walking time? |
-| vgi-worker | Expose our TypeScript shipping function in DuckDB. Keep the checkout code unchanged and test the half-kilogram boundary. |
-| vgi-test | Our connector returns the first batch of a large result and stops. Reproduce the missing rows and add a regression test. |
+| orchard | Which connector could assign photographers to stages while minimizing total walking time? |
+| vgi-worker | Expose the shipping function in this TypeScript project to DuckDB. Keep the checkout logic unchanged. |
+| vgi-test | Our worker returns the first batch of a large result and stops. Reproduce the missing rows and add a regression test. |
 | vgi-package | Prepare this tested worker for a teammate on Linux and explain how to verify the extracted copy. |
 
-## Try it on a small problem
+## Try a pricing example
 
-Ask Claude to compare the shipping costs of a 500 gram parcel and a 501 gram parcel. The [checkout tutorial](https://query.farm/tutorials/duckdb-business-rules/) includes a sample rate card. For US destinations, the expected difference is $1.50. Ask Claude to show which pricing function the query used and which engine ran it.
+You can ask for a test design without a database or a worker.
 
-This directory edition contains instructions only. It uses your project's existing tools for local builds and SQL checks. It includes no runtime, worker programs or executable helpers. You can ask a documentation question without a local setup. Running a worker requires a compatible engine, the VGI extension and the worker's language tools.
+> Our shipping price is $4 plus $1.50 for each started 500 grams. Which two parcels one gram apart will catch a rounding error? Show the expected SQL results and explain the bug.
 
-## Data and support
+A 500 g parcel costs $5.50 and a 501 g parcel costs $7.00. Rounding the number of half kilograms down would undercharge the second customer. In a real checkout project, the worker should call the original pricing function so the application and SQL share one rule.
 
-Orchard searches send the search phrase to Query Farm's public catalog. Use a service name or a general description of the task. Keep private data out of searches. When you query a remote service, the connector may send request parameters to that service.
+## What this edition does
 
-Query Farm publishes its [privacy policy](https://query.farm/legal/privacy/) and [website terms](https://query.farm/legal/terms/). The plugin itself uses the [MIT license](LICENSE).
+The Claude directory edition contains instructions and a dated Orchard index. Connector matching uses the bundled index. It cannot confirm live availability or a particular release's SQL signatures.
 
-See the [VGI documentation](https://query.farm/vgi/docs/), [VGI quickstart](https://query.farm/vgi/getting-started/) and [agent tutorials](https://query.farm/vgi/build-with-an-agent/). Report problems through [Query Farm support](https://github.com/Query-farm/vgi-skills/issues) with the engine version and a minimal example using fictional data.
+The skills can guide Claude through edits to requested project files, local tests and creation of a local archive. They use existing project tools and fictional test data. If a check needs a service or missing software, the skill provides a plan and identifies what remains unverified.
+
+This edition includes no executable helpers or background services. Its instructions require no external lookups, uploads, downloads, account access or changes to machine settings. Claude Code's own permissions and data handling still apply.
+
+[MIT license](LICENSE)

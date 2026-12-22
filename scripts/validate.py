@@ -52,7 +52,8 @@ for icon in (listing["logo"], listing["composerIcon"], plugins["cursor"]["logo"]
 directory = root / "claude-directory/vgi"
 manifest = ".claude-plugin/plugin.json"
 icon = ".claude-plugin/icon.png"
-allowed = {"README.md", "LICENSE", manifest, icon}
+index = "skills/orchard/references/connectors.md"
+allowed = {"README.md", "LICENSE", manifest, icon, index}
 allowed.update(f"skills/{skill.name}/SKILL.md" for skill in (root / "skills").iterdir() if skill.is_dir())
 actual = {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_symlink() or p.is_file()}
 for name in sorted(allowed - actual):
@@ -82,7 +83,7 @@ for name in sorted(allowed & actual):
         }
         fields = links | {
             "name", "displayName", "version", "description", "author", "license",
-            "icon", "keywords", "classification",
+            "icon", "keywords",
         }
         if set(info) != fields or info.get("author") != {"name": "Query Farm"}:
             errors.append("Unexpected Claude directory manifest fields")
@@ -97,20 +98,26 @@ for name in sorted(allowed & actual):
             isinstance(word, str) and word.strip() for word in keywords
         ):
             errors.append("Expected nonempty Claude directory keywords")
-        # The CLI leaves classification to the portal. Check the shape of our listing here.
-        classification = info.get("classification")
-        labels = {"work_department", "industry", "subject"}
-        if not isinstance(classification, dict) or set(classification) != labels | {"object_acted_on"}:
-            errors.append("Unexpected Claude directory classification fields")
-        else:
-            objects = classification["object_acted_on"]
-            if not isinstance(objects, list) or not objects or not all(
-                isinstance(label, str) and label.strip() for label in objects + [classification[k] for k in labels]
-            ):
-                errors.append("Expected nonempty Claude directory classification labels")
-        for key in ("name", "version"):
-            if info.get(key) != plugins["claude"][key]:
-                errors.append(f"Claude directory plugin {key} differs from the full edition")
+        if info.get("name") != plugins["claude"]["name"]:
+            errors.append("Claude directory plugin name differs from the full edition")
+        if not re.fullmatch(r"\d+\.\d+\.\d+", str(info.get("version"))):
+            errors.append("Expected a separate numeric Claude directory release version")
+    if name.endswith(".md"):
+        if re.search(r"https?://", text, re.IGNORECASE):
+            errors.append(f"Keep external URLs in the Claude listing only: {name}")
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            link = (path.parent / target.split("#")[0]).resolve()
+            if not link.is_relative_to(directory.resolve()) or not link.is_file():
+                errors.append(f"Expected a bundled Claude directory reference: {name}: {target}")
+    if name == "skills/orchard/SKILL.md" and "](references/connectors.md)" not in text:
+        errors.append("Orchard must link to its bundled connector index")
+    if name == index:
+        rows = [line for line in text.splitlines() if line.startswith("|")][2:]
+        identifiers = [line.split("|")[1].strip() for line in rows]
+        if not rows or any(not re.fullmatch(r"\| [a-z0-9-]+ \| [^|]+ \| [^|]+ \|", line) for line in rows):
+            errors.append("Expected Orchard connector identifiers, names and topics")
+        if identifiers != sorted(set(identifiers)):
+            errors.append("Orchard connector identifiers must be unique and sorted")
     if name.endswith("SKILL.md"):
         frontmatter = text.split("---\n", 2)
         if len(frontmatter) != 3 or frontmatter[0] or not re.fullmatch(

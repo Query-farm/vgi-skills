@@ -74,9 +74,13 @@ The [onboarding harness](evals/onboarding/README.md) separately tests the short 
 
 ## Marketplace release
 
-Keep the plugin version aligned in the Claude Code, Codex and Cursor manifests. The GitHub marketplace and portable installers use the full editions under `skills/`. Check the public installation in a disposable project with a fresh agent session.
+Keep the plugin version aligned in the root Claude Code, Codex and Cursor manifests. Version the Claude directory edition independently. The GitHub marketplace and portable installers use the full editions under `skills/`. Check the public installation in a disposable project with a fresh agent session.
 
 For the [Claude directory](https://claude.ai/directory/manage), select the repository `Query-farm/vgi-skills`, branch `main`, plugin folder **`claude-directory/vgi`**. The repository root includes executable helpers, example applications and package manifests outside the scope of the community submission. The folder is a self-contained plugin with four instruction-only skills. Keep their guidance current when a portable workflow changes. They rely on existing project tools and contain no bundled helpers. Preserve this distinction when updating either edition.
+
+Keep the directory skills self-contained. Put external links in the listing manifest. Use local fixtures for service examples and leave checks that need downloads, account access or machine changes as plans.
+
+When refreshing the [bundled index](claude-directory/vgi/skills/orchard/references/connectors.md), compare the identifiers and names with the [Orchard catalog](https://query.farm/products/orchard/api/v1/connectors.json). Update the snapshot date from `generatedAt` and summarize capabilities as short topics. Keep one row per identifier in alphabetical order. Review changes before committing. The installed skill reads only the bundled copy.
 
 Validate a clean checkout before each submission.
 

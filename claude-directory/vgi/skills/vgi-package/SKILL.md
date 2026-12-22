@@ -1,11 +1,11 @@
 ---
 name: vgi-package
-description: Prepare a tested VGI worker for a teammate or release. Use for source or binary archives, platform and runtime requirements, integrity checks and testing an extracted copy.
+description: Prepare a tested VGI worker for a teammate using local project files. Use for source or binary archives, platform and runtime requirements, integrity checks and testing an extracted copy.
 ---
 
 # Prepare a VGI worker for another developer
 
-Identify the target operating system, architecture, runtime and delivery format. Use the project's established release process. Keep the project local unless the user has requested publication. See [VGI distribution options](https://query.farm/vgi/distributing-a-worker/).
+Identify the target operating system, architecture, runtime and delivery format. Keep all work inside the workspace. Use only existing tools and local inputs. If the packaging process would contact a service, publish an artifact, retrieve dependencies or change machine settings, stop at a file list and verification plan.
 
 ## Choose the contents
 
@@ -15,6 +15,6 @@ Select the required files explicitly. Exclude private configuration, personal da
 
 ## Check the delivered copy
 
-Use the project's packaging tools when available. Test the resulting archive in a separate clean directory so the original project cannot hide missing files. Confirm that the worker starts from the documented location and that a query returns the expected columns, types and values.
+Compare the archive contents with the approved file list. Test the resulting archive with the fictional fixture in a separate clean workspace directory so the original project cannot hide missing files. Confirm that the worker starts from the documented location and that a query returns the expected columns, types and values.
 
 Record the archive name, size and checksum with the test result. If the intended platform is unavailable, state which platform was tested and which still needs a check. If only a packaging plan was possible, list the remaining steps without claiming that an artifact was produced.

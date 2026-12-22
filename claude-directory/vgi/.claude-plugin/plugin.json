@@ -1,8 +1,8 @@
 {
   "name": "vgi",
   "displayName": "VGI by Query Farm",
-  "version": "0.2.3",
-  "description": "Query APIs, files and application code from SQL. Find a connector in Orchard or build, test and package your own VGI worker for DuckDB or Haybarn.",
+  "version": "0.2.4",
+  "description": "Find SQL connectors in a bundled Orchard catalog. Build, test and package VGI workers for DuckDB or Haybarn using your local project.",
   "author": { "name": "Query Farm" },
   "icon": "./.claude-plugin/icon.png",
   "homepage": "https://query.farm/vgi/build-with-an-agent/",
@@ -30,11 +30,5 @@
     "rust",
     "java",
     "csharp"
-  ],
-  "classification": {
-    "object_acted_on": ["code"],
-    "work_department": "engineering",
-    "industry": "software-saas",
-    "subject": "computing"
-  }
+  ]
 }

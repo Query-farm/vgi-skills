@@ -1,13 +1,15 @@
 ---
 name: vgi-worker
-description: Build or extend a custom SQL connector, table function or scalar function in DuckDB or Haybarn. Use VGI to query a REST API, read a custom file format or call application code from SQL in Python, TypeScript, Go, Rust, Java or C#.
+description: Build or extend a custom SQL connector, table function or scalar function in DuckDB or Haybarn. Use VGI to model an API with fixtures, read a custom file format or call application code from SQL in Python, TypeScript, Go, Rust, Java or C#.
 ---
 
 # Build a SQL interface for existing code
 
 ## Define the contract
 
-Identify the inputs, SQL types, function name and expected output. Ask for a language if a new project has no preference or existing implementation. Keep an existing project's language, dependency versions and tests. Consult the [VGI worker guide](https://query.farm/vgi/building-a-worker/) and the [starter guide](https://query.farm/vgi/docs/concepts/starter-templates/) for the chosen language. Use the project's SDK version when checking signatures.
+Work within the user's project. Use only existing local dependencies, declarations and examples. Model external services with fictional fixtures. If a build or check needs network access, additional software or machine configuration, give the user a plan for that step and mark it unverified.
+
+Identify the inputs, SQL types, function name and expected output. Keep the project's language, dependency versions and tests. Check registration signatures against the project's SDK. If the project has no SDK example or local declarations, draft the SQL contract and test cases and explain what is needed to finish the implementation.
 
 Choose the smallest interface that fits the data.
 
@@ -26,4 +28,4 @@ Match the registered function and Arrow types to the SQL contract. Keep standard
 
 With the project's existing tools, exercise the worker through the requested engine. Verify an ordinary value, a boundary and a missing input. For shipping, compare parcels one gram apart at a rate threshold and check that a destination without a rate stays unknown. For a table, also check empty input and a result spanning multiple batches. Use local fixtures for external services.
 
-Report the changed files, runtime versions, exact attachment and query statements, expected and observed rows, and any untested conditions. If the engine is unavailable, distinguish the implementation and unit checks from the outstanding SQL check. Keep work local unless the user requests deployment.
+Report the changed files, runtime versions, attachment and query statements with fictional values, expected and observed rows, and any untested conditions. If the engine is unavailable, distinguish the implementation and unit checks from the outstanding SQL check.
