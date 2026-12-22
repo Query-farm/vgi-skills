@@ -1,18 +1,44 @@
-# VGI skills for coding agents
+# Teach your coding agent to extend SQL
 
-**Query an API, a file, or your own code from SQL.** Ask your agent to find an existing [Orchard connector](https://query.farm/products/orchard/) or build a custom one in Python, TypeScript, Go, Rust, Java, or C#. It can test the result in DuckDB or Haybarn and leave you the SQL to run again.
+Use your existing code in DuckDB or Haybarn. VGI lets your agent turn a library, a REST API or a custom file format into a SQL function you can keep using after the agent session ends.
+
+**Can one gram turn a loss into a profit?** A shop has $8 left on an order before shipping. Its checkout already [calculates shipping in TypeScript](examples/shipping-margin/src/rates.ts).
+
+```ts
+import { quoteCents } from './src/rates.ts'
+
+quoteCents('US', 1001n)  // 850 cents
+quoteCents('US', 1000n)  // 700 cents
+```
+
+**Prompt for your agent**
+
+> Use vgi-worker to make `quoteCents` callable from DuckDB as `shipping.main.quote_cents`. Import the TypeScript function unchanged. Test US packages at 1,000 g and 1,001 g and leave me the SQL to attach the worker.
+
+Once attached, DuckDB calls the same function as checkout.
+
+```sql
+SELECT grams,
+       shipping.main.quote_cents('US', grams) AS shipping_cents,
+       800 - shipping_cents AS margin_cents
+FROM (VALUES (1001::BIGINT), (1000::BIGINT)) AS box(grams)
+ORDER BY grams DESC;
+```
+
+| Weight | Shipping | Margin |
+| ---: | ---: | ---: |
+| 1,001 g | $8.50 | −$0.50 |
+| 1,000 g | $7.00 | **+$1.00** |
+
+[Run the example](examples/shipping-margin/) · [Build it from scratch](https://query.farm/tutorials/duckdb-business-rules/)
+
+## Install the skills
 
 ```sh
 npx skills add Query-farm/vgi-skills --skill '*'
 ```
 
 Run this in your project, choose your agent, then start a fresh session. [Install one skill or use a native plugin](#installation-options).
-
-<a href="https://query.farm/media/agent-tutorials/duckdb-api-claude-code.mp4"><img src="assets/github-releases.jpg" width="500" alt="Watch the 34-second demo of Claude Code turning GitHub releases into a DuckDB table"></a>
-
-**[Watch the 34-second demo](https://query.farm/media/agent-tutorials/duckdb-api-claude-code.mp4)** · [Copy the prompt and run the SQL](https://query.farm/tutorials/duckdb-api-claude-code/)
-
-The newest release is a pre-release. The biggest version number belongs to an older build. Can your agent join a local inventory to GitHub releases and pick the right tag? The tutorial includes a repeatable test for both mistakes.
 
 ## Choose a skill
 
@@ -23,9 +49,9 @@ The newest release is a pre-release. The biggest version number belongs to an ol
 | Fix a failing worker | [`vgi-test`](skills/vgi-test/) | A reproduction, a diagnosis and a regression test |
 | Share a working connector | [`vgi-package`](skills/vgi-package/) | A tested archive, checksums and runtime instructions |
 
-A [VGI worker](https://query.farm/vgi/) is a program your SQL engine calls. Once it works, you can rerun the query without the coding agent. New builds use the matching [starter kit](skills/vgi-worker/references/starters.md). Existing projects keep their language and tooling.
+A [VGI worker](https://query.farm/vgi/) is a program your SQL engine calls. New builds use a [starter kit](skills/vgi-worker/references/starters.md) in Python, TypeScript, Go, Rust, Java or C#. Existing projects keep their language and tooling.
 
-## Three prompts to try
+## More prompts to try
 
 **Use a connector that already exists**
 
@@ -45,13 +71,13 @@ value. Return NULL for invalid numbers or extensions. Test all three cases
 in DuckDB and leave me the SQL to run again.
 ```
 
-**Reuse a rule from your application** · [Get the sample checkout code](https://query.farm/tutorials/duckdb-business-rules/)
+**Query a REST API from SQL** · [Try the GitHub releases tutorial](https://query.farm/tutorials/duckdb-api-claude-code/)
 
 ```text
-Use vgi-worker to expose quoteCents from src/rates.ts as a DuckDB
-function. Import the existing TypeScript code unchanged. Show me which
-orders lose money after shipping and which have no quote. Test the
-weight boundary with two packages one gram apart.
+Use vgi-worker to turn GitHub’s public releases API into a Python table
+function for DuckDB. Test it with a local fixture where the highest
+version number is old and the newest tag is a release candidate.
+Show me the most recently published stable release.
 ```
 
 ## Six runnable tutorials
