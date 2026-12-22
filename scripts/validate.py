@@ -76,9 +76,38 @@ for name in sorted(allowed & actual):
         errors.append(f"Invalid Claude directory text file: {name}")
     if name == manifest:
         info = json.loads(text)
-        fields = {"name", "version", "description", "author", "homepage", "repository", "license"}
-        if set(info) != fields or info["author"] != {"name": "Query Farm"}:
+        links = {
+            "homepage", "repository", "privacyPolicyUrl", "termsOfServiceUrl",
+            "documentationUrl", "supportUrl",
+        }
+        fields = links | {
+            "name", "displayName", "version", "description", "author", "license",
+            "icon", "keywords", "classification",
+        }
+        if set(info) != fields or info.get("author") != {"name": "Query Farm"}:
             errors.append("Unexpected Claude directory manifest fields")
+        for key in links:
+            url = info.get(key)
+            if not isinstance(url, str) or not re.fullmatch(r"https://(?:query[.]farm|github[.]com)/[^\s]+", url):
+                errors.append(f"Invalid Claude directory link: {key}")
+        if info.get("icon") != f"./{icon}":
+            errors.append("Claude directory listing must use the packaged icon")
+        keywords = info.get("keywords")
+        if not isinstance(keywords, list) or not keywords or not all(
+            isinstance(word, str) and word.strip() for word in keywords
+        ):
+            errors.append("Expected nonempty Claude directory keywords")
+        # The CLI leaves classification to the portal. Check the shape of our listing here.
+        classification = info.get("classification")
+        labels = {"work_department", "industry", "subject"}
+        if not isinstance(classification, dict) or set(classification) != labels | {"object_acted_on"}:
+            errors.append("Unexpected Claude directory classification fields")
+        else:
+            objects = classification["object_acted_on"]
+            if not isinstance(objects, list) or not objects or not all(
+                isinstance(label, str) and label.strip() for label in objects + [classification[k] for k in labels]
+            ):
+                errors.append("Expected nonempty Claude directory classification labels")
         for key in ("name", "version"):
             if info.get(key) != plugins["claude"][key]:
                 errors.append(f"Claude directory plugin {key} differs from the full edition")
