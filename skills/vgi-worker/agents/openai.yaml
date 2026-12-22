@@ -1,4 +1,4 @@
 interface:
-  display_name: "Build a VGI worker"
-  short_description: "Build and verify SQL capabilities in your language"
-  default_prompt: "Use $vgi-worker to build and test a worker in my chosen language."
+  display_name: "Build a SQL connector"
+  short_description: "Turn an API, library or file format into SQL with VGI"
+  default_prompt: "Use $vgi-worker to wrap my existing function for SQL and verify it with a DuckDB query."

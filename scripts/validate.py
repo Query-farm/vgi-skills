@@ -20,8 +20,33 @@ for skill in sorted((root / "skills").iterdir()):
 for relative in ["scripts/verify_worker.py", "references/testing.md", "references/engine.md"]:
     if (root / "skills/vgi-worker" / relative).read_bytes() != (root / "skills/vgi-test" / relative).read_bytes():
         errors.append(f"Shared file drift: {relative}; run scripts/sync_shared.py")
-for relative in [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"]:
-    json.loads((root / relative).read_text())
+# Keep the native clients on one release of the same skills.
+plugins = {
+    client: json.loads((root / f".{client}-plugin/plugin.json").read_text())
+    for client in ("claude", "codex", "cursor")
+}
+for key in ("name", "version"):
+    if len({manifest[key] for manifest in plugins.values()}) != 1:
+        errors.append(f"Plugin {key} differs across clients")
+for path in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+    entries = json.loads((root / path).read_text())["plugins"]
+    if not any(item["name"] == plugins["claude"]["name"] for item in entries):
+        errors.append(f"Plugin missing from {path}")
+for client in ("cursor", "codex"):
+    if (root / plugins[client]["skills"]).resolve() != (root / "skills").resolve():
+        errors.append(f"{client} must use the shared skills directory")
+
+listing = plugins["codex"]["interface"]
+for key, limit in {"displayName": 30, "shortDescription": 30, "longDescription": 4000}.items():
+    if not 0 < len(listing[key]) <= limit:
+        errors.append(f"Invalid OpenAI listing length for {key}")
+prompts = listing["defaultPrompt"]
+if len(prompts) > 3 or any(not 0 < len(prompt) <= 128 for prompt in prompts):
+    errors.append("OpenAI accepts up to three starter prompts of at most 128 characters each")
+for icon in (listing["logo"], listing["composerIcon"], plugins["cursor"]["logo"]):
+    if not (root / icon).is_file():
+        errors.append(f"Missing plugin artwork: {icon}")
+
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"Validated {len(list((root / 'skills').iterdir()))} portable skills, references, manifests, and shared files.")

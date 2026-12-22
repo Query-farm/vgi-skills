@@ -1,20 +1,24 @@
 {
   "name": "vgi",
-  "version": "0.2.2",
-  "license": "MIT",
-  "description": "Use Orchard SQL connectors, or build, test, and package VGI workers.",
+  "version": "0.2.3",
+  "description": "Find a SQL connector in Orchard or build one from an API, library or file format. Test and package VGI workers for DuckDB and Haybarn.",
   "author": {
     "name": "Query Farm",
     "url": "https://query.farm"
   },
-  "homepage": "https://query.farm/vgi/build-with-an-agent",
+  "homepage": "https://query.farm/vgi/build-with-an-agent/",
   "repository": "https://github.com/Query-farm/vgi-skills",
+  "license": "MIT",
   "keywords": [
-    "vgi",
+    "sql",
     "duckdb",
     "haybarn",
-    "sql",
-    "arrow",
+    "data-engineering",
+    "sql-functions",
+    "rest-api",
+    "connectors",
+    "apache-arrow",
+    "vgi",
     "orchard"
   ]
 }

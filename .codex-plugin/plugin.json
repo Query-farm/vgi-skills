@@ -1,26 +1,48 @@
 {
   "name": "vgi",
-  "version": "0.2.2",
-  "license": "MIT",
-  "description": "Use Orchard SQL connectors, or build, test, and package VGI workers.",
+  "version": "0.2.3",
+  "description": "Find a SQL connector in Orchard or build one from an API, library or file format. Test and package VGI workers for DuckDB and Haybarn.",
   "author": {
     "name": "Query Farm",
     "url": "https://query.farm"
   },
-  "homepage": "https://query.farm/vgi/build-with-an-agent",
+  "homepage": "https://query.farm/vgi/build-with-an-agent/",
   "repository": "https://github.com/Query-farm/vgi-skills",
+  "license": "MIT",
+  "keywords": [
+    "sql",
+    "duckdb",
+    "haybarn",
+    "data-engineering",
+    "sql-functions",
+    "rest-api",
+    "connectors",
+    "apache-arrow",
+    "vgi",
+    "orchard"
+  ],
   "skills": "./skills/",
+  "requires_local_executor": true,
   "interface": {
-    "displayName": "VGI",
-    "shortDescription": "Query Orchard and build VGI workers",
+    "displayName": "VGI by Query Farm",
+    "shortDescription": "Find and build SQL connectors",
+    "longDescription": "Use SQL to query a REST API, read a custom file or call a function from your application. Find an existing connector in Orchard or build a VGI worker in Python, TypeScript, Go, Rust, Java or C#. Test the result with DuckDB or Haybarn, diagnose a failing query, or package the worker for a teammate. Runs locally and needs a compatible engine, the VGI extension and the relevant language tools. Some connectors require network access and service credentials.",
     "developerName": "Query Farm",
     "category": "Developer Tools",
-    "websiteURL": "https://query.farm/vgi/build-with-an-agent",
+    "capabilities": [
+      "SQL connectors",
+      "Worker development",
+      "SQL integration testing",
+      "Worker packaging"
+    ],
+    "websiteURL": "https://query.farm/vgi/build-with-an-agent/",
+    "supportURL": "https://github.com/Query-farm/vgi-skills/issues",
     "defaultPrompt": [
-      "Find and query an Orchard connector",
-      "Build and test a VGI worker in my chosen language",
-      "Diagnose a failing VGI worker",
-      "Package my tested VGI worker"
-    ]
+      "Find a local solver for a scheduling problem and try it in DuckDB.",
+      "Build a Python table function for GitHub releases and join it to my inventory CSV.",
+      "Debug the failing ATTACH in this VGI project and add a regression test."
+    ],
+    "logo": "./assets/vgi.png",
+    "composerIcon": "./assets/vgi.png"
   }
 }

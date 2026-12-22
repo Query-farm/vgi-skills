@@ -1,4 +1,4 @@
 interface:
   display_name: "Package a VGI worker"
-  short_description: "Package a tested worker with runtime instructions"
-  default_prompt: "Use $vgi-package to prepare and verify a local worker archive."
+  short_description: "Build and test a portable archive with checksums"
+  default_prompt: "Use $vgi-package to make a local archive of this worker and test the extracted copy without publishing it."

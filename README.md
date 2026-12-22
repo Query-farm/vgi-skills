@@ -1,41 +1,83 @@
-# VGI skills
+# VGI skills for coding agents
 
-Use released [Orchard connectors](https://query.farm/products/orchard/) from DuckDB or Haybarn with your coding agent. For a custom integration, build, test, and package [VGI workers](https://query.farm/vgi/) in **Python, TypeScript, Go, Rust, Java, or C#**.
-
-This repository is the portable source for four independently installable skills:
-
-| Skill | Use it to |
-| --- | --- |
-| `orchard` | Find a released connector, choose deployment, configure credentials, and verify its SQL |
-| `vgi-worker` | Create or extend a worker, run it, verify SQL results, and repair implementation failures |
-| `vgi-test` | Diagnose and test an existing worker through a real SQL engine |
-| `vgi-package` | Prepare a local distribution artifact, integrity manifest, and runtime instructions |
-
-For a new project, the builder asks which language you want if you have not already chosen one. Existing projects keep their language and tooling.
-
-New workers start from the matching [Query Farm starter kit](skills/vgi-worker/references/starters.md), with its working examples, metadata, dependency locks, and `make check` suite. The skill adapts that project to your request and also verifies stock DuckDB when requested. It creates the worker locally; a GitHub repository or deployment is optional.
-
-## Installation
-
-Use the portable [skills CLI](https://github.com/vercel-labs/skills) from your project directory:
+**Query an API, a file, or your own code from SQL.** Ask your agent to find an existing [Orchard connector](https://query.farm/products/orchard/) or build a custom one in Python, TypeScript, Go, Rust, Java, or C#. It can test the result in DuckDB or Haybarn and leave you the SQL to run again.
 
 ```sh
-npx skills add Query-farm/vgi-skills --skill orchard
+npx skills add Query-farm/vgi-skills --skill '*'
 ```
 
-Select your coding agent when prompted, or pass `--agent codex`, `--agent claude-code`, `--agent cursor`, `--agent github-copilot`, or `--agent opencode`. To build a connector, select `--skill vgi-worker`. Install all four skills by omitting `--skill`. Pin a release or commit using `Query-farm/vgi-skills@<ref>`.
+Run this in your project, choose your agent, then start a fresh session. [Install one skill or use a native plugin](#installation-options).
 
-### Query with Orchard
+<a href="https://query.farm/media/agent-tutorials/duckdb-api-claude-code.mp4"><img src="assets/github-releases.jpg" width="500" alt="Watch the 34-second demo of Claude Code turning GitHub releases into a DuckDB table"></a>
 
-Ask your agent to use the `orchard` skill, for example:
+**[Watch the 34-second demo](https://query.farm/media/agent-tutorials/duckdb-api-claude-code.mp4)** · [Copy the prompt and run the SQL](https://query.farm/tutorials/duckdb-api-claude-code/)
+
+The newest release is a pre-release. The biggest version number belongs to an older build. Can your agent join a local inventory to GitHub releases and pick the right tag? The tutorial includes a repeatable test for both mistakes.
+
+## Choose a skill
+
+| What you want to do | Skill | What you get |
+| --- | --- | --- |
+| Find a ready-made connector | [`orchard`](skills/orchard/) | A matching connector, its setup requirements and a verified query |
+| Build a custom connector or SQL function | [`vgi-worker`](skills/vgi-worker/) | A local worker, tests and the exact `ATTACH` and `SELECT` statements |
+| Fix a failing worker | [`vgi-test`](skills/vgi-test/) | A reproduction, a diagnosis and a regression test |
+| Share a working connector | [`vgi-package`](skills/vgi-package/) | A tested archive, checksums and runtime instructions |
+
+A [VGI worker](https://query.farm/vgi/) is a program your SQL engine calls. Once it works, you can rerun the query without the coding agent. New builds use the matching [starter kit](skills/vgi-worker/references/starters.md). Existing projects keep their language and tooling.
+
+## Three prompts to try
+
+**Use a connector that already exists**
 
 ```text
-Use the orchard skill to find a released connector for my data source,
-run it locally with DuckDB, and verify a small query. Ask for missing
-credentials or input files only when they are needed.
+Use the orchard skill to find a local assignment solver for DuckDB.
+Two photographers can cover either stage. Ada needs 3 minutes to reach
+Hall and 4 to reach Pier. Bea needs 4 to Hall and 10 to Pier. Assign one
+photographer to each stage. Show the SQL and verify the 8-minute minimum.
 ```
 
-The skill reads current releases, exact signatures, credentials and hosting availability from Orchard's published Markdown and JSON resources. It supports local execution, self-hosting and Query Farm hosting where offered. The current Orchard runtime is **engine 2.0.1 with VGI protocol 3.4**; the live connector contract remains the source of truth. Installing the skill does not create an account or deployment.
+**Call a Python library from SQL**
+
+```text
+Use vgi-worker to wrap Python's phonenumbers library as a DuckDB function.
+Normalize 020 7946 0123 with region GB and +44 20 7946 0123 to the same
+value. Return NULL for invalid numbers or extensions. Test all three cases
+in DuckDB and leave me the SQL to run again.
+```
+
+**Reuse a rule from your application** · [Get the sample checkout code](https://query.farm/tutorials/duckdb-business-rules/)
+
+```text
+Use vgi-worker to expose quoteCents from src/rates.ts as a DuckDB
+function. Import the existing TypeScript code unchanged. Show me which
+orders lose money after shipping and which have no quote. Test the
+weight boundary with two packages one gram apart.
+```
+
+## Six runnable tutorials
+
+| Example | Try it with |
+| --- | --- |
+| [Make your existing Python library callable from SQL](https://query.farm/tutorials/duckdb-python-library/) | Python and international phone numbers |
+| [Query your own application’s business logic from DuckDB](https://query.farm/tutorials/duckdb-business-rules/) | TypeScript checkout rules |
+| [Turn any REST API into a DuckDB table with Claude Code](https://query.farm/tutorials/duckdb-api-claude-code/) | GitHub releases and a local CSV |
+| [Give Codex access to hundreds of SQL connectors](https://query.farm/tutorials/duckdb-connectors-codex/) | Orchard and OR-Tools |
+| [Build a DuckDB extension without writing C++](https://query.farm/tutorials/duckdb-without-cpp/) | Node’s URL parser in a VGI worker |
+| [Build a Rust-powered DuckDB table function with one prompt](https://query.farm/tutorials/duckdb-rust-table-function/) | ZIP metadata across multiple batches |
+
+## Installation options
+
+The [skills CLI](https://github.com/vercel-labs/skills) uses Node.js. To install a single skill for one agent, run one of these commands from your project.
+
+```sh
+npx skills add Query-farm/vgi-skills --skill vgi-worker --agent claude-code
+npx skills add Query-farm/vgi-skills --skill orchard --agent codex
+npx skills add Query-farm/vgi-skills --skill vgi-worker --agent cursor
+```
+
+Substitute any skill from the table above. Other agents include `github-copilot` and `opencode`. To pin a version, use `Query-farm/vgi-skills@<ref>`. See the [agent quickstart](https://query.farm/vgi/build-with-an-agent/) for more options.
+
+Run the worker where the engine, VGI extension and language tools are available. Some connectors need service credentials. Orchard checks the [live catalog](https://query.farm/products/orchard/llms.txt) for current versions, deployment options and setup instructions. Installing these skills creates no account or deployment.
 
 ### Manual installation
 
@@ -53,42 +95,28 @@ Use `$orchard` in Codex, `/orchard` in Claude Code, or ask your agent to use the
 
 ### Native plugins
 
-The same skills are packaged for Codex and Claude Code:
+To install all four skills from Query Farm’s GitHub marketplace in Codex, run the following commands.
 
 ```sh
 codex plugin marketplace add Query-farm/vgi-skills
 codex plugin add vgi@query-farm
 ```
 
-In Claude Code:
+In Claude Code, use the plugin commands below.
 
 ```text
 /plugin marketplace add Query-farm/vgi-skills
 /plugin install vgi@query-farm
 ```
 
-Claude plugin skills are namespaced: `/vgi:orchard`, `/vgi:vgi-worker`, `/vgi:vgi-test`, and `/vgi:vgi-package`. For a local pre-release check use `claude --plugin-dir /path/to/vgi-skills`.
-
-## Start a worker
-
-Choose your language and describe the SQL capability:
-
-```text
-Use the vgi-worker skill. Build a TypeScript VGI worker that exposes
-demo.main.slugify(VARCHAR). Normalize accented Latin text, lowercase it,
-replace punctuation and spaces with hyphens, and preserve SQL NULL.
-Run it locally through stock DuckDB and leave repeatable tests and the exact
-ATTACH and SELECT statements. Do not deploy it.
-```
-
-Substitute any supported language. The [website quickstart](https://query.farm/vgi/build-with-an-agent/) has installation help and copyable requests for APIs, local data, and existing libraries. Name your language in the request, or let the agent ask before it writes code.
+Claude plugin skills are namespaced: `/vgi:orchard`, `/vgi:vgi-worker`, `/vgi:vgi-test`, and `/vgi:vgi-package`. Cursor users can install the skills directly with the CLI above.
 
 ## Verification
 
-The shared verifier consumes a project-local `vgi-worker.json`, starts the worker through the actual VGI extension, and checks expected SQL results:
+From a clone of this repository, run this check with [uv](https://docs.astral.sh/uv/). It starts the example worker through the VGI extension and checks SQL results against `vgi-worker.json`. Review a project’s launcher and SQL before running its manifest.
 
 ```sh
-uv run --with duckdb==2.0.1 python \
+uv run --python 3.14 --with duckdb==2.0.1 python \
   skills/vgi-worker/scripts/verify_worker.py \
   --project examples/python-double --output verification.json
 ```
@@ -101,7 +129,6 @@ Current fixtures and guidance use DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI proto
 
 - [Photo catalog: a complete two-turn agent build](examples/photo-catalog/) — sample inputs, unchanged generated worker, SQL checks, and a portable runner
 - [Shipping margins: one function to an actionable SQL report](examples/shipping-margin/) — fictional orders/rates with verified results
-
 - [Python scalar fixture](examples/python-double/)
 - [TypeScript scalar fixture](examples/typescript-double/) — run `npm ci` first
 - [Agent-built TypeScript worker on stock DuckDB](examples/agent-duckdb-typescript-slugify/) — generated source and repeatable tests
@@ -115,43 +142,4 @@ Current fixtures and guidance use DuckDB 2.0.1 or Haybarn 2.0.1rc3 and VGI proto
 
 SDK compatibility checks and agent evaluations are different measurements. Do not generalize a single successful run into a universal five-minute guarantee.
 
-## Orchard release evaluation
-
-The [paired documentation record](evals/orchard/2026-12-01-docs-vs-skill.json) compares current agent references with the same references plus the installed skill. A later native setup check invalidated the Stripe answers in both conditions: the original result is 3/4 per condition. SQL `getenv()` is unavailable in both engines. The original answers and superseded reviews remain in the record. Among the three successful pairs, requests were 8 versus 9 and median time was 35.73 versus 36.88 seconds; no efficiency improvement is established. The [credential fix and fresh Stripe pair](evals/orchard/2026-12-01-credential-correction.json) passed in both conditions. Parameter-bound secret creation was separately verified with a dummy key on DuckDB and Haybarn 2.0.1 and protocol 3.4.0; no live Stripe query was executed.
-
-The [native release record](evals/orchard/2026-12-01-native.json) separately covers automatic discovery, actual Color and distance queries, an unrelated SQL task, portable installation, and runtime compatibility. It preserves the initial five-minute session timeouts and fresh retries. Local runners are independently executed and their engine, protocol, result values and types checked. Live-agent behavior was evaluated in Codex; installation into another agent's directory is not a claim of equivalent native behavior.
-
-Run fresh native trials with the configured Codex model:
-
-```sh
-python3 scripts/evaluate_orchard.py --run
-```
-
-The default per-session deadline is ten minutes; override it with `--timeout`. Prompts do not name Orchard or invoke the skill. The two local execution cases install released packages and execute offline calculations in disposable projects. Raw traces remain under ignored `.eval-runs/`; review answers and independently rerun artifacts before assigning success. Shared global agent context and package caches make these exploratory checks, not controlled reliability or latency benchmarks.
-
-## Development
-
-```sh
-uv run --with duckdb==2.0.1 python -m unittest discover -s tests -v
-python3 scripts/validate.py
-claude plugin validate . --strict
-```
-
-`vgi-test` ships its own verifier and references so it works when installed alone. After editing the canonical copies under `vgi-worker`, run `python3 scripts/sync_shared.py`; validation checks they match.
-
-To evaluate a skill with an installed, authenticated coding agent:
-
-```sh
-python3 scripts/evaluate.py --agent codex --case python-build
-python3 scripts/evaluate.py --agent claude --case typescript-build
-python3 scripts/evaluate.py --agent claude --case shipping-report
-python3 scripts/evaluate.py --agent claude --case typescript-build --without-skill
-```
-
-These commands invoke real agent sessions and consume normal account usage. They create disposable projects under `.eval-runs/`, retain prompts/logs/results, impose a deadline, and independently verify generated workers. The harness uses the agent's configured/default model; it does not select a model. Additional cases cover language choice, repair, and packaging. Keep raw account-specific logs out of published results.
-
-The [onboarding harness](evals/onboarding/README.md) separately tests the short website requests without preselecting a language in the opening turn. It resumes the same agent session with the developer's answer and verifies the resulting worker against independent expectations.
-
-### Verified integration build
-
-[GitHub releases + local inventory](examples/agent-github-releases/) was generated by Codex in an interactive session. It includes the API worker, paginated HTTP fixtures, SQL tests, a live-query runner, and the captured result. The fictional inventory is labeled; live API calls are separate from deterministic CI.
+See [maintenance and evaluation notes](MAINTAINING.md#orchard-release-evaluation) for the Orchard comparison, its limitations, and instructions for running the test suites. [Report a problem](https://github.com/Query-farm/vgi-skills/issues) with your agent, engine version and a minimal example. Omit credentials and private data.

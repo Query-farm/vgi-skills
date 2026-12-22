@@ -1,6 +1,6 @@
 ---
 name: orchard
-description: Find, set up, and query released SQL connectors for APIs, files, datasets, and libraries through DuckDB or Haybarn using the Orchard catalog. Use for choosing an existing connector, checking its capabilities or hosting, and running its documented SQL. Custom connector implementation belongs to a worker-building workflow.
+description: Find and use an existing SQL connector for DuckDB or Haybarn. Search the Orchard catalog for a service, dataset, file format or solver, check its functions and credentials, and run a query. Use when the user wants a ready-made integration or asks what is available.
 ---
 
 # Use Orchard connectors

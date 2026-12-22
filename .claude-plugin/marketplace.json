@@ -1,7 +1,7 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "query-farm",
-  "description": "Query Farm skills for Orchard connectors and VGI worker development.",
+  "description": "Query Farm skills for connecting APIs, files and application code to SQL.",
   "owner": {
     "name": "Query Farm",
     "url": "https://query.farm"
@@ -10,7 +10,7 @@
     {
       "name": "vgi",
       "source": "./",
-      "description": "Use Orchard SQL connectors, or build, test, and package VGI workers."
+      "description": "Find a SQL connector in Orchard or build one from an API, library or file format. Test and package VGI workers for DuckDB and Haybarn."
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: vgi-worker
-description: Build or extend a VGI worker that exposes libraries, APIs, or datasets as SQL functions and catalogs. Verify the result through a real VGI-enabled SQL engine.
+description: Build or extend a custom SQL connector, table function or scalar function for DuckDB or Haybarn. Use when the user wants to query a REST API, read a custom file format or call existing application code from SQL. Implement a VGI worker in Python, TypeScript, Go, Rust, Java or C# and verify it with SQL.
 ---
 
 # Build a VGI worker

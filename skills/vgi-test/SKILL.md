@@ -1,6 +1,6 @@
 ---
 name: vgi-test
-description: Test or diagnose an existing VGI worker through a real SQL engine, reproduce protocol and binding failures, and repair worker defects.
+description: Test, debug or repair an existing VGI worker in DuckDB or Haybarn. Use for failed ATTACH statements, missing functions, binding errors, Arrow schema mismatches, or incorrect query results from a VGI connector. Reproduce the problem and add a SQL regression test.
 ---
 
 # Test an existing VGI worker

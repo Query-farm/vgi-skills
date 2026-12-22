@@ -1,4 +1,4 @@
 interface:
-  display_name: "Test a VGI worker"
-  short_description: "Diagnose worker failures through real SQL tests"
-  default_prompt: "Use $vgi-test to diagnose this worker and verify its SQL results."
+  display_name: "Debug a VGI worker"
+  short_description: "Reproduce connector failures and check the fix with SQL"
+  default_prompt: "Use $vgi-test to reproduce the failure in this VGI worker and verify the fix with a SQL regression test."

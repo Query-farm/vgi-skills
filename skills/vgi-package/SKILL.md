@@ -1,6 +1,6 @@
 ---
 name: vgi-package
-description: Package a tested VGI worker for another developer or a release, with explicit runtime requirements, integrity hashes, and an attach example.
+description: Package a working VGI connector for another developer or a release. Use when preparing a worker archive, runtime requirements, checksums and example ATTACH SQL. Verify the extracted package in a clean directory.
 ---
 
 # Package a VGI worker
